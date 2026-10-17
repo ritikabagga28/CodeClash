@@ -1,11 +1,24 @@
 import { useState, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { ChevronLeft, AlertTriangle, Terminal } from "lucide-react";
+import {
+  ChevronLeft,
+  AlertTriangle,
+  Terminal,
+  BookOpen,
+  X,
+  ExternalLink,
+  Copy,
+  Check,
+  Search,
+  Lightbulb,
+  Table,
+} from "lucide-react";
 import Badge from "../components/Badge";
 import CodeEditor from "../components/CodeEditor";
 import TestCase from "../components/TestCase";
 import { useApp } from "../context/AppContext";
 import { CHALLENGES } from "../data/challenges";
+import { JAVA_THEORY_TOPICS } from "../data/javaTheory";
 import { runAgainstTestCases } from "../utils/compiler";
 import "./Problem.css";
 
@@ -31,7 +44,42 @@ export default function Problem() {
   const [isRunning, setIsRunning] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasChecked, setHasChecked] = useState(false);
-  const [gradingProgress, setGradingProgress] = useState(null); // { graded, total } while submitting
+  const [gradingProgress, setGradingProgress] = useState(null);
+
+  // Left sliding window state for Java Theory
+  const [isTheoryDrawerOpen, setIsTheoryDrawerOpen] = useState(false);
+  const [drawerTopicId, setDrawerTopicId] = useState("input");
+  const [drawerSearch, setDrawerSearch] = useState("");
+  const [drawerCopied, setDrawerCopied] = useState(false);
+
+  const selectedTopic = useMemo(() => {
+    return (
+      JAVA_THEORY_TOPICS.find((t) => t.id === drawerTopicId) || JAVA_THEORY_TOPICS[0]
+    );
+  }, [drawerTopicId]);
+
+  const filteredDrawerTopics = useMemo(() => {
+    const q = drawerSearch.toLowerCase().trim();
+    if (!q) return JAVA_THEORY_TOPICS;
+    return JAVA_THEORY_TOPICS.filter(
+      (t) =>
+        t.title.toLowerCase().includes(q) ||
+        t.brief.toLowerCase().includes(q) ||
+        t.syntaxTable.some(
+          (s) => s.operation.toLowerCase().includes(q) || s.syntax.toLowerCase().includes(q)
+        )
+    );
+  }, [drawerSearch]);
+
+  async function handleDrawerCopy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setDrawerCopied(true);
+      setTimeout(() => setDrawerCopied(false), 2000);
+    } catch {
+      // fallback
+    }
+  }
 
   if (!challenge) {
     return (
@@ -62,9 +110,13 @@ export default function Problem() {
     setCompileError(null);
     setGradingProgress({ graded: 0, total: challenge.testCases.length });
 
-    const { results: newResults, compileError: err } = await runAgainstTestCases(code, challenge.testCases, {
-      onProgress: (graded, total) => setGradingProgress({ graded, total }),
-    });
+    const { results: newResults, compileError: err } = await runAgainstTestCases(
+      code,
+      challenge.testCases,
+      {
+        onProgress: (graded, total) => setGradingProgress({ graded, total }),
+      }
+    );
 
     setResults(newResults);
     setCompileError(err);
@@ -72,7 +124,7 @@ export default function Problem() {
     setIsSubmitting(false);
     setGradingProgress(null);
 
-    if (err) return; // stay on the page so they can read the compiler error
+    if (err) return;
 
     const passedCount = newResults.filter((r) => r.passed).length;
     completeChallenge(challenge, { passedCount, totalCount: newResults.length });
@@ -91,10 +143,191 @@ export default function Problem() {
 
   return (
     <div className="page problem-page">
-      <Link to="/challenges" className="problem-back">
-        <ChevronLeft size={16} />
-        All challenges
-      </Link>
+      {/* Sliding Window on Left Side (Theory Drawer) */}
+      {isTheoryDrawerOpen && (
+        <div
+          className="theory-drawer-backdrop"
+          onClick={() => setIsTheoryDrawerOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`theory-sliding-drawer ${isTheoryDrawerOpen ? "open" : ""}`}
+        aria-label="Java Theory sliding panel"
+      >
+        <div className="theory-drawer-inner">
+          {/* Drawer Header */}
+          <div className="theory-drawer-header">
+            <div className="theory-drawer-title-group">
+              <BookOpen size={18} className="theory-drawer-icon" />
+              <div>
+                <h3 className="theory-drawer-title">Java Theory</h3>
+                <span className="theory-drawer-subtitle">Quick Reference</span>
+              </div>
+            </div>
+            <div className="theory-drawer-actions">
+              <Link
+                to="/theory"
+                target="_blank"
+                rel="noreferrer"
+                className="theory-drawer-action-btn"
+                title="Open full theory page in new tab"
+              >
+                <ExternalLink size={15} />
+              </Link>
+              <button
+                type="button"
+                className="theory-drawer-action-btn"
+                onClick={() => setIsTheoryDrawerOpen(false)}
+                title="Close sliding window"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          </div>
+
+          {/* Search inside sliding drawer */}
+          <div className="theory-drawer-search">
+            <Search size={14} className="theory-drawer-search-icon" />
+            <input
+              type="text"
+              placeholder="Search methods (e.g. nextInt, poll, HashMap)..."
+              value={drawerSearch}
+              onChange={(e) => setDrawerSearch(e.target.value)}
+              className="theory-drawer-search-input"
+            />
+            {drawerSearch && (
+              <button
+                type="button"
+                className="theory-drawer-search-clear"
+                onClick={() => setDrawerSearch("")}
+              >
+                <X size={12} />
+              </button>
+            )}
+          </div>
+
+          {/* Topic selector pills inside drawer */}
+          <div className="theory-drawer-topic-list">
+            {filteredDrawerTopics.map((topic) => (
+              <button
+                key={topic.id}
+                type="button"
+                className={`theory-drawer-topic-btn ${drawerTopicId === topic.id ? "active" : ""}`}
+                onClick={() => setDrawerTopicId(topic.id)}
+              >
+                <span>{topic.title}</span>
+                <span className="theory-drawer-topic-badge">{topic.badge}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Active Topic Details */}
+          {selectedTopic && (
+            <div className="theory-drawer-detail">
+              <div className="theory-drawer-detail-header">
+                <div>
+                  <h4 className="theory-drawer-detail-title">{selectedTopic.title}</h4>
+                  <span className="theory-drawer-detail-category">
+                    {selectedTopic.category} • {selectedTopic.badge}
+                  </span>
+                </div>
+              </div>
+
+              <p className="theory-drawer-detail-brief">{selectedTopic.brief}</p>
+
+              {/* Gotcha Callout */}
+              {selectedTopic.gotcha && (
+                <div className="theory-drawer-gotcha">
+                  <Lightbulb size={15} className="theory-drawer-gotcha-icon" />
+                  <div>
+                    <span className="theory-drawer-gotcha-label">Pro Tip: </span>
+                    <span className="theory-drawer-gotcha-text">{selectedTopic.gotcha}</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Syntax Table */}
+              <div className="theory-drawer-section">
+                <div className="theory-drawer-section-title">
+                  <Table size={14} />
+                  <span>Key Syntax & Operations</span>
+                </div>
+                <div className="theory-drawer-table-wrapper">
+                  <table className="theory-drawer-table">
+                    <tbody>
+                      {selectedTopic.syntaxTable.map((s, idx) => (
+                        <tr key={idx}>
+                          <td className="theory-drawer-table-op">{s.operation}</td>
+                          <td className="theory-drawer-table-code">
+                            <code>{s.syntax}</code>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Runnable Example */}
+              <div className="theory-drawer-section">
+                <div className="theory-drawer-section-title">
+                  <Terminal size={14} />
+                  <span>Example Code</span>
+                  <button
+                    type="button"
+                    className="theory-drawer-copy-btn"
+                    onClick={() => handleDrawerCopy(selectedTopic.example)}
+                    title="Copy code"
+                  >
+                    {drawerCopied ? (
+                      <>
+                        <Check size={12} className="text-success" />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <pre className="theory-drawer-code">
+                  <code>{selectedTopic.example}</code>
+                </pre>
+              </div>
+
+              {/* Output */}
+              <div className="theory-drawer-section">
+                <div className="theory-drawer-section-title">
+                  <span className="theory-output-dot"></span>
+                  <span>Console Output</span>
+                </div>
+                <pre className="theory-drawer-output">{selectedTopic.exampleOutput}</pre>
+              </div>
+            </div>
+          )}
+        </div>
+      </aside>
+
+      {/* Top Bar */}
+      <div className="problem-top-nav">
+        <Link to="/challenges" className="problem-back">
+          <ChevronLeft size={16} />
+          All challenges
+        </Link>
+        <button
+          type="button"
+          onClick={() => setIsTheoryDrawerOpen(true)}
+          className="problem-theory-link"
+          title="Open Java Theory sliding window"
+        >
+          <BookOpen size={14} />
+          <span>Java Theory</span>
+        </button>
+      </div>
 
       <div className="problem-layout">
         <div className="problem-panel">
@@ -149,9 +382,16 @@ export default function Problem() {
               </ul>
             </div>
           )}
+
+          {challenge.hint && (
+            <div className="problem-section">
+              <h3>Hint</h3>
+              <p className="problem-hint">{challenge.hint}</p>
+            </div>
+          )}
         </div>
 
-        <div className="problem-workspace">
+        <div className="problem-editor-panel">
           <CodeEditor
             code={code}
             onChange={setCode}

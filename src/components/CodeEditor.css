@@ -80,10 +80,13 @@
   outline: none;
   background: transparent;
   color: #D4D4D8;
+  font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.6;
   padding: 14px 16px;
   tab-size: 4;
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "calt" 0, "dlig" 0 !important;
 }
 
 .editor-actions {

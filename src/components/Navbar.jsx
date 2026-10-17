@@ -36,6 +36,14 @@ export default function Navbar() {
             </li>
             <li>
               <NavLink
+                to="/theory"
+                className={({ isActive }) => `navbar-link${isActive ? " active" : ""}`}
+              >
+                Java Theory
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
                 to="/dashboard"
                 className={({ isActive }) => `navbar-link${isActive ? " active" : ""}`}
               >
@@ -102,6 +110,11 @@ export default function Navbar() {
               <li>
                 <NavLink to="/challenges" onClick={() => setMobileOpen(false)}>
                   Challenges
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/theory" onClick={() => setMobileOpen(false)}>
+                  Java Theory
                 </NavLink>
               </li>
               <li>

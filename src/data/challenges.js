@@ -428,7 +428,7 @@ public class Main {
     ],
   },
   {
-    id: 5,
+    id: 4,
     title: "Factorial of a Number",
     slug: "factorial-of-a-number",
     level: 1,
@@ -473,7 +473,7 @@ public class Main {
     ],
   },
   {
-    id: 4,
+    id: 5,
     title: "Palindrome Checker",
     slug: "palindrome-checker",
     level: 2,
@@ -606,7 +606,7 @@ public class Main {
     ],
   },
   {
-    id: 9,
+    id: 6,
     title: "Count Vowels and Consonants",
     slug: "count-vowels-and-consonants",
     level: 2,
@@ -643,7 +643,7 @@ public class Main {
     ],
   },
   {
-    id: 5,
+    id: 7,
     title: "Count Frequency",
     slug: "count-frequency",
     level: 2,
@@ -778,7 +778,7 @@ public class Main {
     ],
   },
   {
-    id: 6,
+    id: 8,
     title: "Remove Duplicates",
     slug: "remove-duplicates",
     level: 2,
@@ -916,7 +916,7 @@ public class Main {
     ],
   },
   {
-    id: 7,
+    id: 9,
     title: "Two Sum",
     slug: "two-sum",
     level: 3,
@@ -1055,7 +1055,7 @@ public class Main {
     ],
   },
   {
-    id: 8,
+    id: 10,
     title: "Maximum Subarray",
     slug: "maximum-subarray",
     level: 3,
@@ -1192,7 +1192,1267 @@ public class Main {
       { input: "74 15 65 54 91 -76 -26 -5 -28 7 73 -59", expected: "299" },
     ],
   },
+  {
+    id: 11,
+    title: "Matrix Diagonal Sum",
+    slug: "matrix-diagonal-sum",
+    level: 3,
+    difficulty: "Medium",
+    category: "Arrays",
+    xp: 125,
+    points: 175,
+    description:
+      "Given an n×n matrix of integers, calculate the sum of both diagonals. If the matrix has an odd dimension, the center element (which belongs to both diagonals) should only be counted once.",
+    inputFormat: "First line: integer n (the dimension). Next n lines: n space-separated integers each.",
+    outputFormat: "A single integer: the diagonal sum.",
+    constraints: ["1 <= n <= 100", "-100 <= matrix[i][j] <= 100"],
+    examples: [{ input: "3\n1 2 3\n4 5 6\n7 8 9", output: "25" }],
+    hint: "Iterate through each row index i. The primary diagonal element is matrix[i][i] and the secondary diagonal element is matrix[i][n-1-i]. Check if they overlap when i == n-1-i.",
+    starterCode: `import java.util.Scanner;
+
+public class Main {
+
+    public static int diagonalSum(int[][] matrix, int n) {
+        // Write your code here
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+        int[][] matrix = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                matrix[i][j] = scanner.nextInt();
+            }
+        }
+        System.out.println(diagonalSum(matrix, n));
+    }
+}
+`,
+    testCases: [
+      { input: "3\n1 2 3\n4 5 6\n7 8 9", expected: "25" },
+      { input: "1\n5", expected: "5" },
+      { input: "2\n1 2\n3 4", expected: "10" },
+      { input: "4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n13 14 15 16", expected: "68" },
+      { input: "1\n0", expected: "0" },
+      { input: "1\n-50", expected: "-50" },
+      { input: "3\n0 0 0\n0 0 0\n0 0 0", expected: "0" },
+      { input: "3\n-1 -2 -3\n-4 -5 -6\n-7 -8 -9", expected: "-25" },
+      { input: "5\n1 0 0 0 1\n0 1 0 1 0\n0 0 1 0 0\n0 1 0 1 0\n1 0 0 0 1", expected: "9" },
+      { input: "2\n100 -100\n-100 100", expected: "0" },
+      { input: "3\n100 0 -100\n0 50 0\n-100 0 100", expected: "150" },
+      { input: "4\n10 20 30 40\n50 60 70 80\n90 11 12 13\n14 15 16 17", expected: "232" },
+      { input: "5\n1 2 3 4 5\n6 7 8 9 10\n11 12 13 14 15\n16 17 18 19 20\n21 22 23 24 25", expected: "65" },
+      { input: "2\n-1 -1\n-1 -1", expected: "-4" },
+      { input: "3\n99 0 1\n0 -99 0\n1 0 99", expected: "100" },
+      { input: "6\n1 0 0 0 0 6\n0 2 0 0 5 0\n0 0 3 4 0 0\n0 0 7 8 0 0\n0 9 0 0 10 0\n11 0 0 0 0 12", expected: "78" },
+    ],
+  },
+  {
+    id: 12,
+    title: "Longest Common Subsequence",
+    slug: "longest-common-subsequence",
+    level: 4,
+    difficulty: "Hard",
+    category: "Dynamic Programming",
+    xp: 200,
+    points: 300,
+    description:
+      "Given two strings, find the length of their longest common subsequence. A subsequence is a sequence that can be derived from another sequence by deleting zero or more elements without changing the order of the remaining elements.",
+    inputFormat: "Two lines, each containing a string.",
+    outputFormat: "A single integer: the length of the longest common subsequence.",
+    constraints: ["1 <= str1.length, str2.length <= 1000"],
+    examples: [{ input: "abcde\nace", output: "3" }],
+    hint: "Use a 2D DP table where dp[i][j] represents the LCS length of str1[0..i-1] and str2[0..j-1]. If characters match, dp[i][j] = dp[i-1][j-1] + 1; otherwise dp[i][j] = max(dp[i-1][j], dp[i][j-1]).",
+    starterCode: `import java.util.Scanner;
+
+public class Main {
+
+    public static int longestCommonSubsequence(String text1, String text2) {
+        // Write your code here
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String text1 = scanner.nextLine();
+        String text2 = scanner.nextLine();
+        System.out.println(longestCommonSubsequence(text1, text2));
+    }
+}
+`,
+    testCases: [
+      { input: "abcde\nace", expected: "3" },
+      { input: "abc\nabc", expected: "3" },
+      { input: "abc\ndef", expected: "0" },
+      { input: "a\na", expected: "1" },
+      { input: "a\nb", expected: "0" },
+      { input: "abcdef\nfbdamn", expected: "2" },
+      { input: "oxcpqrsvwf\nshmtulqrypy", expected: "2" },
+      { input: "abcba\nabcbcba", expected: "5" },
+      { input: "aaaa\naa", expected: "2" },
+      { input: "programming\ncontest", expected: "2" },
+      { input: "abcdefghij\njihgfedcba", expected: "1" },
+      { input: "aab\nazb", expected: "2" },
+      { input: "bsbininm\njmjkbkjkv", expected: "2" },
+      { input: "dynamic\nprogramming", expected: "3" },
+      { input: "longest\nstone", expected: "3" },
+      { input: "abcbdab\nbdcaba", expected: "4" },
+      { input: "xmjyauz\nmzjawxu", expected: "4" },
+      { input: "zzzzz\nzzzzz", expected: "5" },
+      { input: "abcdefghijklmno\nacegikmo", expected: "8" },
+      { input: "thequickbrownfox\njumpsoverthelazydog", expected: "6" },
+    ],
+  },
+  {
+    id: 13,
+    title: "Merge Intervals",
+    slug: "merge-intervals",
+    level: 4,
+    difficulty: "Hard",
+    category: "Arrays",
+    xp: 200,
+    points: 300,
+    description:
+      "Given a collection of intervals where each interval is represented as two integers (start and end), merge all overlapping intervals and print the resulting non-overlapping intervals sorted by start time. Two intervals overlap if one starts before or when the other ends.",
+    inputFormat: "First line: integer n (number of intervals). Next n lines: two space-separated integers representing start and end of each interval.",
+    outputFormat: "Each merged interval on its own line as 'start end', sorted by start time.",
+    constraints: ["1 <= n <= 1000", "0 <= start <= end <= 10000"],
+    examples: [{ input: "4\n1 3\n2 6\n8 10\n15 18", output: "1 6\n8 10\n15 18" }],
+    hint: "Sort the intervals by start time. Then iterate through them and merge with the previous interval if the current start <= previous end.",
+    starterCode: `import java.util.Scanner;
+import java.util.Arrays;
+import java.util.ArrayList;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+        int[][] intervals = new int[n][2];
+        for (int i = 0; i < n; i++) {
+            intervals[i][0] = scanner.nextInt();
+            intervals[i][1] = scanner.nextInt();
+        }
+
+        // Write your merging logic here
+
+    }
+}
+`,
+    testCases: [
+      { input: "4\n1 3\n2 6\n8 10\n15 18", expected: "1 6\n8 10\n15 18" },
+      { input: "2\n1 4\n4 5", expected: "1 5" },
+      { input: "1\n0 0", expected: "0 0" },
+      { input: "1\n5 10", expected: "5 10" },
+      { input: "3\n1 10\n2 3\n4 5", expected: "1 10" },
+      { input: "3\n1 2\n3 4\n5 6", expected: "1 2\n3 4\n5 6" },
+      { input: "5\n1 4\n0 4\n3 5\n2 3\n6 8", expected: "0 5\n6 8" },
+      { input: "2\n1 4\n2 3", expected: "1 4" },
+      { input: "3\n0 0\n0 0\n0 0", expected: "0 0" },
+      { input: "4\n1 5\n6 10\n11 15\n16 20", expected: "1 5\n6 10\n11 15\n16 20" },
+      { input: "3\n1 100\n50 150\n140 200", expected: "1 200" },
+      { input: "5\n5 10\n1 3\n2 6\n15 20\n17 25", expected: "1 10\n15 25" },
+      { input: "4\n1 2\n2 3\n3 4\n4 5", expected: "1 5" },
+      { input: "3\n10 20\n1 5\n6 9", expected: "1 5\n6 9\n10 20" },
+      { input: "6\n1 3\n5 7\n9 11\n2 4\n6 8\n10 12", expected: "1 4\n5 8\n9 12" },
+      { input: "1\n0 10000", expected: "0 10000" },
+      { input: "2\n0 0\n10000 10000", expected: "0 0\n10000 10000" },
+      { input: "3\n1 1\n1 1\n1 1", expected: "1 1" },
+      { input: "4\n100 200\n150 250\n300 400\n350 500", expected: "100 250\n300 500" },
+      { input: "5\n1 2\n3 4\n5 6\n7 8\n9 10", expected: "1 2\n3 4\n5 6\n7 8\n9 10" },
+    ],
+  },
+  {
+    id: 14,
+    title: "FizzBuzz",
+    slug: "fizzbuzz",
+    level: 1,
+    difficulty: "Easy",
+    category: "Basics",
+    xp: 50,
+    points: 100,
+    description:
+      "Given a positive integer n, print numbers from 1 to n. But for multiples of 3, print 'Fizz' instead of the number. For multiples of 5, print 'Buzz'. For numbers which are multiples of both 3 and 5, print 'FizzBuzz'.",
+    inputFormat: "One line containing a positive integer n.",
+    outputFormat: "Print each result on its own line from 1 to n.",
+    constraints: ["1 <= n <= 100"],
+    examples: [{ input: "5", output: "1\n2\nFizz\n4\nBuzz" }],
+    hint: "Check divisibility by 15 first (both 3 and 5), then by 3, then by 5.",
+    starterCode: `import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+
+        // Write your code here
+    }
+}
+`,
+    testCases: [
+      { input: "1", expected: "1" },
+      { input: "3", expected: "1\n2\nFizz" },
+      { input: "5", expected: "1\n2\nFizz\n4\nBuzz" },
+      { input: "15", expected: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz" },
+      { input: "16", expected: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16" },
+      { input: "2", expected: "1\n2" },
+      { input: "6", expected: "1\n2\nFizz\n4\nBuzz\nFizz" },
+      { input: "10", expected: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz" },
+      { input: "30", expected: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz\nFizz\n22\n23\nFizz\nBuzz\n26\nFizz\n28\n29\nFizzBuzz" },
+      { input: "4", expected: "1\n2\nFizz\n4" },
+      { input: "9", expected: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz" },
+      { input: "20", expected: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz" },
+    ],
+  },
+  {
+    id: 15,
+    title: "Valid Parentheses",
+    slug: "valid-parentheses",
+    level: 3,
+    difficulty: "Medium",
+    category: "Strings",
+    xp: 125,
+    points: 175,
+    description:
+      "Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. An input string is valid if: open brackets are closed by the same type of brackets, and open brackets are closed in the correct order. Every close bracket has a corresponding open bracket of the same type.",
+    inputFormat: "One line containing a string of bracket characters.",
+    outputFormat: "'true' or 'false'.",
+    constraints: ["1 <= str.length <= 10000"],
+    examples: [{ input: "()", output: "true" }],
+    hint: "Use a stack. Push each opening bracket. For each closing bracket, check if the stack top has the matching opening bracket. At the end, the stack should be empty.",
+    starterCode: `import java.util.Scanner;
+import java.util.Stack;
+
+public class Main {
+
+    public static boolean isValid(String s) {
+        // Write your code here
+        return false;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String input = scanner.nextLine();
+        System.out.println(isValid(input));
+    }
+}
+`,
+    testCases: [
+      { input: "()", expected: "true" },
+      { input: "()[]{}", expected: "true" },
+      { input: "(]", expected: "false" },
+      { input: "([)]", expected: "false" },
+      { input: "{[]}", expected: "true" },
+      { input: "(", expected: "false" },
+      { input: ")", expected: "false" },
+      { input: "((()))", expected: "true" },
+      { input: "{[()]}", expected: "true" },
+      { input: "{{{{", expected: "false" },
+      { input: "}}}", expected: "false" },
+      { input: "({[]})", expected: "true" },
+      { input: "[({})]", expected: "true" },
+      { input: "[(])", expected: "false" },
+      { input: "(((((((((())))))))))", expected: "true" },
+      { input: "{", expected: "false" },
+      { input: "[", expected: "false" },
+      { input: "()[", expected: "false" },
+      { input: "({})[{}]", expected: "true" },
+      { input: "((({{{[[[]]]}}})))", expected: "true" },
+    ],
+  },
+  {
+    id: 16,
+    title: "Binary Search",
+    slug: "binary-search",
+    level: 4,
+    difficulty: "Hard",
+    category: "Arrays",
+    xp: 175,
+    points: 250,
+    description:
+      "Given a sorted array of integers and a target value, implement binary search to find the index of the target. If the target is not found, return -1.",
+    inputFormat: "Line 1: space-separated sorted integers. Line 2: the target integer.",
+    outputFormat: "The index of the target (0-based), or -1 if not found.",
+    constraints: ["1 <= n <= 10^5", "Array is sorted in ascending order"],
+    examples: [{ input: "-1 0 3 5 9 12\n9", output: "4" }],
+    hint: "Maintain two pointers (low and high). Calculate mid = (low + high) / 2. Compare the middle element with the target and narrow the search space accordingly.",
+    starterCode: `import java.util.Scanner;
+
+public class Main {
+
+    public static int binarySearch(int[] nums, int target) {
+        // Write your code here
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] parts = scanner.nextLine().trim().split("\\\\s+");
+        int[] nums = new int[parts.length];
+        for (int i = 0; i < parts.length; i++) {
+            nums[i] = Integer.parseInt(parts[i]);
+        }
+        int target = Integer.parseInt(scanner.nextLine().trim());
+        System.out.println(binarySearch(nums, target));
+    }
+}
+`,
+    testCases: [
+      { input: "-1 0 3 5 9 12\n9", expected: "4" },
+      { input: "-1 0 3 5 9 12\n2", expected: "-1" },
+      { input: "5\n5", expected: "0" },
+      { input: "5\n-1", expected: "-1" },
+      { input: "1 2 3 4 5 6 7 8 9 10\n1", expected: "0" },
+      { input: "1 2 3 4 5 6 7 8 9 10\n10", expected: "9" },
+      { input: "1 2 3 4 5 6 7 8 9 10\n5", expected: "4" },
+      { input: "1 2 3 4 5 6 7 8 9 10\n11", expected: "-1" },
+      { input: "1 2 3 4 5 6 7 8 9 10\n0", expected: "-1" },
+      { input: "-100 -50 -25 0 25 50 100\n-25", expected: "2" },
+      { input: "-100 -50 -25 0 25 50 100\n100", expected: "6" },
+      { input: "-100 -50 -25 0 25 50 100\n-100", expected: "0" },
+      { input: "-100 -50 -25 0 25 50 100\n99", expected: "-1" },
+      { input: "2 4\n2", expected: "0" },
+      { input: "2 4\n4", expected: "1" },
+      { input: "2 4\n3", expected: "-1" },
+      { input: "-1000000 0 1000000\n0", expected: "1" },
+      { input: "-1000000 0 1000000\n-1000000", expected: "0" },
+      { input: "-1000000 0 1000000\n999999", expected: "-1" },
+      { input: "1 3 5 7 9 11 13 15 17 19 21 23 25 27 29\n15", expected: "7" },
+    ],
+  },
+  {
+    id: 17,
+    title: "Valid Anagram",
+    slug: "valid-anagram",
+    level: 1,
+    difficulty: "Easy",
+    category: "Strings",
+    xp: 50,
+    points: 100,
+    description: "Given two strings s and t, return true if t is an anagram of s (contains identical characters with identical frequencies), and false otherwise.",
+    inputFormat: "Two space-separated strings on one line.",
+    outputFormat: "A single boolean: true or false.",
+    constraints: ["1 <= s.length, t.length <= 5 * 10^4","s and t consist of lowercase English letters."],
+    examples: [
+      {
+            "input": "anagram nagaram",
+            "output": "true"
+      },
+      {
+            "input": "rat car",
+            "output": "false"
+      }
+],
+    hint: "Sort both strings or count character frequencies using an array of size 26.",
+    starterCode: "import java.util.Scanner;\nimport java.util.Arrays;\n\npublic class Main {\n\n    public static boolean isAnagram(String s, String t) {\n        // Write your code here\n        return false;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String s = scanner.next();\n        String t = scanner.next();\n        System.out.println(isAnagram(s, t));\n    }\n}\n",
+    testCases: [
+      {
+            "input": "anagram nagaram",
+            "expected": "true"
+      },
+      {
+            "input": "rat car",
+            "expected": "false"
+      },
+      {
+            "input": "a a",
+            "expected": "true"
+      },
+      {
+            "input": "ab ba",
+            "expected": "true"
+      },
+      {
+            "input": "ab ac",
+            "expected": "false"
+      },
+      {
+            "input": "silent listen",
+            "expected": "true"
+      },
+      {
+            "input": "triangle integral",
+            "expected": "true"
+      },
+      {
+            "input": "apple papel",
+            "expected": "true"
+      },
+      {
+            "input": "hello world",
+            "expected": "false"
+      },
+      {
+            "input": "abcde edcba",
+            "expected": "true"
+      },
+      {
+            "input": "a b",
+            "expected": "false"
+      },
+      {
+            "input": "cinema iceman",
+            "expected": "true"
+      },
+      {
+            "input": "aabbcc bbaacc",
+            "expected": "true"
+      },
+      {
+            "input": "aabbcc aabbcd",
+            "expected": "false"
+      },
+      {
+            "input": "racecar carrace",
+            "expected": "true"
+      },
+      {
+            "input": "study dusty",
+            "expected": "true"
+      }
+],
+  },
+  {
+    id: 18,
+    title: "Count Even Numbers",
+    slug: "count-even-numbers",
+    level: 1,
+    difficulty: "Easy",
+    category: "Arrays",
+    xp: 50,
+    points: 100,
+    description: "Given an array of integers, count and print how many numbers are even.",
+    inputFormat: "First line contains n (array length). Second line contains n space-separated integers.",
+    outputFormat: "A single integer: the count of even elements.",
+    constraints: ["1 <= n <= 10^4","-10^5 <= nums[i] <= 10^5"],
+    examples: [
+      {
+            "input": "5\n1 2 3 4 5",
+            "output": "2"
+      }
+],
+    hint: "A number x is even if x % 2 == 0.",
+    starterCode: "import java.util.Scanner;\n\npublic class Main {\n\n    public static int countEvens(int[] nums) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) {\n            nums[i] = scanner.nextInt();\n        }\n        System.out.println(countEvens(nums));\n    }\n}\n",
+    testCases: [
+      {
+            "input": "5\n1 2 3 4 5",
+            "expected": "2"
+      },
+      {
+            "input": "5\n2 4 6 8 10",
+            "expected": "5"
+      },
+      {
+            "input": "5\n1 3 5 7 9",
+            "expected": "0"
+      },
+      {
+            "input": "1\n0",
+            "expected": "1"
+      },
+      {
+            "input": "1\n2",
+            "expected": "1"
+      },
+      {
+            "input": "1\n1",
+            "expected": "0"
+      },
+      {
+            "input": "3\n-2 -4 -6",
+            "expected": "3"
+      },
+      {
+            "input": "4\n-1 -3 2 4",
+            "expected": "2"
+      },
+      {
+            "input": "5\n100 201 302 403 504",
+            "expected": "3"
+      },
+      {
+            "input": "4\n0 0 0 0",
+            "expected": "4"
+      },
+      {
+            "input": "5\n-10 10 -5 5 0",
+            "expected": "3"
+      },
+      {
+            "input": "6\n7 14 21 28 35 42",
+            "expected": "3"
+      },
+      {
+            "input": "3\n99 101 103",
+            "expected": "0"
+      },
+      {
+            "input": "4\n88 90 92 94",
+            "expected": "4"
+      },
+      {
+            "input": "4\n1 1 1 2",
+            "expected": "1"
+      },
+      {
+            "input": "3\n1000000 999999 2",
+            "expected": "2"
+      }
+],
+  },
+  {
+    id: 19,
+    title: "Missing Number",
+    slug: "missing-number",
+    level: 2,
+    difficulty: "Easy",
+    category: "Basics",
+    xp: 50,
+    points: 100,
+    description: "Given an array containing n distinct numbers in the range [0, n], find and return the only number in the range that is missing.",
+    inputFormat: "First line contains n. Second line contains n space-separated integers in range [0, n].",
+    outputFormat: "The single missing integer.",
+    constraints: ["1 <= n <= 10^4","0 <= nums[i] <= n","All values are distinct."],
+    examples: [
+      {
+            "input": "3\n3 0 1",
+            "output": "2"
+      },
+      {
+            "input": "2\n0 1",
+            "output": "2"
+      }
+],
+    hint: "The sum of numbers from 0 to n is n * (n + 1) / 2. Subtract the array's sum from this expected sum.",
+    starterCode: "import java.util.Scanner;\n\npublic class Main {\n\n    public static int missingNumber(int[] nums, int n) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) {\n            nums[i] = scanner.nextInt();\n        }\n        System.out.println(missingNumber(nums, n));\n    }\n}\n",
+    testCases: [
+      {
+            "input": "3\n3 0 1",
+            "expected": "2"
+      },
+      {
+            "input": "2\n0 1",
+            "expected": "2"
+      },
+      {
+            "input": "9\n9 6 4 2 3 5 7 0 1",
+            "expected": "8"
+      },
+      {
+            "input": "1\n0",
+            "expected": "1"
+      },
+      {
+            "input": "1\n1",
+            "expected": "0"
+      },
+      {
+            "input": "2\n1 2",
+            "expected": "0"
+      },
+      {
+            "input": "2\n0 2",
+            "expected": "1"
+      },
+      {
+            "input": "5\n2 0 3 1 5",
+            "expected": "4"
+      },
+      {
+            "input": "8\n0 1 2 3 4 5 6 8",
+            "expected": "7"
+      },
+      {
+            "input": "5\n1 2 3 4 5",
+            "expected": "0"
+      },
+      {
+            "input": "5\n0 1 2 3 4",
+            "expected": "5"
+      },
+      {
+            "input": "8\n4 3 2 1 0 6 7 8",
+            "expected": "5"
+      },
+      {
+            "input": "6\n5 4 3 2 1 0",
+            "expected": "6"
+      },
+      {
+            "input": "7\n6 5 4 3 2 1 0",
+            "expected": "7"
+      },
+      {
+            "input": "8\n2 3 1 0 5 6 4 8",
+            "expected": "7"
+      },
+      {
+            "input": "9\n8 7 6 5 4 3 2 1 0",
+            "expected": "9"
+      }
+],
+  },
+  {
+    id: 20,
+    title: "First Unique Character",
+    slug: "first-unique-character",
+    level: 2,
+    difficulty: "Medium",
+    category: "HashMap",
+    xp: 75,
+    points: 150,
+    description: "Given a string s, find the first non-repeating character in it and print its 0-based index. If no such character exists, print -1.",
+    inputFormat: "One line containing string s.",
+    outputFormat: "A single integer: 0-based index of the first non-repeating character or -1.",
+    constraints: ["1 <= s.length <= 10^5","s consists of only lowercase English letters."],
+    examples: [
+      {
+            "input": "leetcode",
+            "output": "0"
+      },
+      {
+            "input": "loveleetcode",
+            "output": "2"
+      },
+      {
+            "input": "aabb",
+            "output": "-1"
+      }
+],
+    hint: "Count the frequency of each character in a frequency map or array, then scan the string again to find the first character with frequency 1.",
+    starterCode: "import java.util.Scanner;\nimport java.util.HashMap;\n\npublic class Main {\n\n    public static int firstUniqChar(String s) {\n        // Write your code here\n        return -1;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String s = scanner.next();\n        System.out.println(firstUniqChar(s));\n    }\n}\n",
+    testCases: [
+      {
+            "input": "leetcode",
+            "expected": "0"
+      },
+      {
+            "input": "loveleetcode",
+            "expected": "2"
+      },
+      {
+            "input": "aabb",
+            "expected": "-1"
+      },
+      {
+            "input": "z",
+            "expected": "0"
+      },
+      {
+            "input": "aadada",
+            "expected": "-1"
+      },
+      {
+            "input": "abcde",
+            "expected": "0"
+      },
+      {
+            "input": "swiss",
+            "expected": "1"
+      },
+      {
+            "input": "codeclash",
+            "expected": "1"
+      },
+      {
+            "input": "success",
+            "expected": "1"
+      },
+      {
+            "input": "character",
+            "expected": "1"
+      },
+      {
+            "input": "stress",
+            "expected": "1"
+      },
+      {
+            "input": "teeter",
+            "expected": "5"
+      },
+      {
+            "input": "abba",
+            "expected": "-1"
+      },
+      {
+            "input": "abcdefghijklmnopqrstuvwxyz",
+            "expected": "0"
+      },
+      {
+            "input": "zzzyyyxxxw",
+            "expected": "9"
+      },
+      {
+            "input": "racecar",
+            "expected": "3"
+      }
+],
+  },
+  {
+    id: 21,
+    title: "Longest Substring Without Repeating Characters",
+    slug: "longest-substring-without-repeating",
+    level: 3,
+    difficulty: "Medium",
+    category: "Strings",
+    xp: 80,
+    points: 160,
+    description: "Given a string s, find the length of the longest substring without duplicate characters.",
+    inputFormat: "A single line containing string s.",
+    outputFormat: "A single integer: length of the longest substring without repeating characters.",
+    constraints: ["0 <= s.length <= 5 * 10^4"],
+    examples: [
+      {
+            "input": "abcabcbb",
+            "output": "3"
+      },
+      {
+            "input": "bbbbb",
+            "output": "1"
+      },
+      {
+            "input": "pwwkew",
+            "output": "3"
+      }
+],
+    hint: "Use a sliding window with a HashSet to keep track of current characters.",
+    starterCode: "import java.util.Scanner;\nimport java.util.HashSet;\nimport java.util.Set;\n\npublic class Main {\n\n    public static int lengthOfLongestSubstring(String s) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String s = scanner.hasNextLine() ? scanner.nextLine() : \"\";\n        System.out.println(lengthOfLongestSubstring(s));\n    }\n}\n",
+    testCases: [
+      {
+            "input": "abcabcbb",
+            "expected": "3"
+      },
+      {
+            "input": "bbbbb",
+            "expected": "1"
+      },
+      {
+            "input": "pwwkew",
+            "expected": "3"
+      },
+      {
+            "input": "",
+            "expected": "0"
+      },
+      {
+            "input": "a",
+            "expected": "1"
+      },
+      {
+            "input": "ab",
+            "expected": "2"
+      },
+      {
+            "input": "aab",
+            "expected": "2"
+      },
+      {
+            "input": "dvdf",
+            "expected": "3"
+      },
+      {
+            "input": "tmmzuxt",
+            "expected": "5"
+      },
+      {
+            "input": "anviaj",
+            "expected": "5"
+      },
+      {
+            "input": "abcdef",
+            "expected": "6"
+      },
+      {
+            "input": "abba",
+            "expected": "2"
+      },
+      {
+            "input": "cdd",
+            "expected": "2"
+      },
+      {
+            "input": "longestsubstring",
+            "expected": "8"
+      },
+      {
+            "input": "123456123",
+            "expected": "6"
+      },
+      {
+            "input": "testingnonrepeating",
+            "expected": "7"
+      }
+],
+  },
+  {
+    id: 22,
+    title: "Rotate Array",
+    slug: "rotate-array",
+    level: 3,
+    difficulty: "Medium",
+    category: "Arrays",
+    xp: 75,
+    points: 150,
+    description: "Given an array of n integers, rotate the array to the right by k steps, where k is non-negative.",
+    inputFormat: "First line contains n and k. Second line contains n space-separated integers.",
+    outputFormat: "The rotated array as space-separated integers.",
+    constraints: ["1 <= n <= 10^4","0 <= k <= 10^5","-10^4 <= nums[i] <= 10^4"],
+    examples: [
+      {
+            "input": "7 3\n1 2 3 4 5 6 7",
+            "output": "5 6 7 1 2 3 4"
+      },
+      {
+            "input": "4 2\n-1 -100 3 99",
+            "output": "3 99 -1 -100"
+      }
+],
+    hint: "k can be reduced with k % n. You can reverse the whole array, then reverse the first k elements, then reverse the rest.",
+    starterCode: "import java.util.Scanner;\n\npublic class Main {\n\n    public static void rotate(int[] nums, int k) {\n        // Write your code here\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int k = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) {\n            nums[i] = scanner.nextInt();\n        }\n        rotate(nums, k);\n        for (int i = 0; i < n; i++) {\n            System.out.print(nums[i] + (i == n - 1 ? \"\" : \" \"));\n        }\n        System.out.println();\n    }\n}\n",
+    testCases: [
+      {
+            "input": "7 3\n1 2 3 4 5 6 7",
+            "expected": "5 6 7 1 2 3 4"
+      },
+      {
+            "input": "4 2\n-1 -100 3 99",
+            "expected": "3 99 -1 -100"
+      },
+      {
+            "input": "2 0\n1 2",
+            "expected": "1 2"
+      },
+      {
+            "input": "2 1\n1 2",
+            "expected": "2 1"
+      },
+      {
+            "input": "2 2\n1 2",
+            "expected": "1 2"
+      },
+      {
+            "input": "2 3\n1 2",
+            "expected": "2 1"
+      },
+      {
+            "input": "1 5\n10",
+            "expected": "10"
+      },
+      {
+            "input": "5 1\n1 2 3 4 5",
+            "expected": "5 1 2 3 4"
+      },
+      {
+            "input": "5 5\n1 2 3 4 5",
+            "expected": "1 2 3 4 5"
+      },
+      {
+            "input": "5 7\n1 2 3 4 5",
+            "expected": "4 5 1 2 3"
+      },
+      {
+            "input": "6 2\n9 8 7 6 5 4",
+            "expected": "5 4 9 8 7 6"
+      },
+      {
+            "input": "4 2\n0 0 0 1",
+            "expected": "0 1 0 0"
+      },
+      {
+            "input": "4 3\n-5 -10 -15 -20",
+            "expected": "-10 -15 -20 -5"
+      },
+      {
+            "input": "3 6\n100 200 300",
+            "expected": "100 200 300"
+      },
+      {
+            "input": "5 4\n5 4 3 2 1",
+            "expected": "4 3 2 1 5"
+      },
+      {
+            "input": "6 3\n1 3 5 7 9 11",
+            "expected": "7 9 11 1 3 5"
+      }
+],
+  },
+  {
+    id: 23,
+    title: "Intersection of Two Arrays",
+    slug: "intersection-of-two-arrays",
+    level: 3,
+    difficulty: "Medium",
+    category: "HashSet",
+    xp: 75,
+    points: 150,
+    description: "Given two integer arrays nums1 and nums2, return their intersection. Each element in the result must be unique and printed in ascending sorted order separated by spaces. If there is no common element, print 'none'.",
+    inputFormat: "Line 1: length n of nums1. Line 2: n integers. Line 3: length m of nums2. Line 4: m integers.",
+    outputFormat: "Unique common elements sorted in ascending order separated by space, or 'none'.",
+    constraints: ["1 <= n, m <= 1000","0 <= nums1[i], nums2[i] <= 1000"],
+    examples: [
+      {
+            "input": "4\n1 2 2 1\n2\n2 2",
+            "output": "2"
+      },
+      {
+            "input": "3\n4 9 5\n5\n9 4 9 8 4",
+            "output": "4 9"
+      }
+],
+    hint: "Put elements of nums1 into a HashSet, then check elements of nums2 against this set.",
+    starterCode: "import java.util.Scanner;\nimport java.util.HashSet;\nimport java.util.Set;\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class Main {\n\n    public static void printIntersection(int[] nums1, int[] nums2) {\n        // Write your code here\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] nums1 = new int[n];\n        for (int i = 0; i < n; i++) nums1[i] = scanner.nextInt();\n\n        int m = scanner.nextInt();\n        int[] nums2 = new int[m];\n        for (int i = 0; i < m; i++) nums2[i] = scanner.nextInt();\n\n        printIntersection(nums1, nums2);\n    }\n}\n",
+    testCases: [
+      {
+            "input": "4\n1 2 2 1\n2\n2 2",
+            "expected": "2"
+      },
+      {
+            "input": "3\n4 9 5\n5\n9 4 9 8 4",
+            "expected": "4 9"
+      },
+      {
+            "input": "3\n1 2 3\n3\n4 5 6",
+            "expected": "none"
+      },
+      {
+            "input": "1\n1\n1\n1",
+            "expected": "1"
+      },
+      {
+            "input": "1\n1\n1\n2",
+            "expected": "none"
+      },
+      {
+            "input": "4\n5 3 8 2\n4\n2 8 1 9",
+            "expected": "2 8"
+      },
+      {
+            "input": "3\n10 20 30\n3\n30 20 10",
+            "expected": "10 20 30"
+      },
+      {
+            "input": "3\n7 7 7\n1\n7",
+            "expected": "7"
+      },
+      {
+            "input": "5\n1 3 5 7 9\n5\n2 4 6 8 10",
+            "expected": "none"
+      },
+      {
+            "input": "5\n1 3 5 7 9\n2\n3 9",
+            "expected": "3 9"
+      },
+      {
+            "input": "4\n100 200 300 400\n3\n300 500 100",
+            "expected": "100 300"
+      },
+      {
+            "input": "1\n0\n1\n0",
+            "expected": "0"
+      },
+      {
+            "input": "5\n1 2 3 4 5\n5\n5 4 3 2 1",
+            "expected": "1 2 3 4 5"
+      },
+      {
+            "input": "3\n42 17 88\n3\n17 99 42",
+            "expected": "17 42"
+      },
+      {
+            "input": "4\n15 30 45 60\n3\n20 40 60",
+            "expected": "60"
+      },
+      {
+            "input": "4\n9 8 7 6\n4\n1 2 3 4",
+            "expected": "none"
+      }
+],
+  },
+  {
+    id: 24,
+    title: "Trapping Rain Water",
+    slug: "trapping-rain-water",
+    level: 4,
+    difficulty: "Hard",
+    category: "Arrays",
+    xp: 120,
+    points: 250,
+    description: "Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.",
+    inputFormat: "First line contains n. Second line contains n space-separated non-negative integers.",
+    outputFormat: "A single integer representing the total trapped water units.",
+    constraints: ["1 <= n <= 2 * 10^4","0 <= height[i] <= 10^5"],
+    examples: [
+      {
+            "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1",
+            "output": "6"
+      },
+      {
+            "input": "6\n4 2 0 3 2 5",
+            "output": "9"
+      }
+],
+    hint: "Use two pointers from left and right maintaining leftMax and rightMax.",
+    starterCode: "import java.util.Scanner;\n\npublic class Main {\n\n    public static int trap(int[] height) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] height = new int[n];\n        for (int i = 0; i < n; i++) {\n            height[i] = scanner.nextInt();\n        }\n        System.out.println(trap(height));\n    }\n}\n",
+    testCases: [
+      {
+            "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1",
+            "expected": "6"
+      },
+      {
+            "input": "6\n4 2 0 3 2 5",
+            "expected": "9"
+      },
+      {
+            "input": "5\n1 2 3 4 5",
+            "expected": "0"
+      },
+      {
+            "input": "5\n5 4 3 2 1",
+            "expected": "0"
+      },
+      {
+            "input": "5\n3 0 2 0 4",
+            "expected": "7"
+      },
+      {
+            "input": "3\n2 0 2",
+            "expected": "2"
+      },
+      {
+            "input": "3\n0 2 0",
+            "expected": "0"
+      },
+      {
+            "input": "5\n5 1 1 1 5",
+            "expected": "12"
+      },
+      {
+            "input": "4\n0 0 0 0",
+            "expected": "0"
+      },
+      {
+            "input": "3\n4 2 3",
+            "expected": "1"
+      },
+      {
+            "input": "4\n5 4 1 2",
+            "expected": "1"
+      },
+      {
+            "input": "26\n6 4 2 0 3 2 0 3 1 4 5 3 2 7 5 3 0 1 2 1 3 4 6 8 1 3",
+            "expected": "83"
+      },
+      {
+            "input": "8\n3 1 2 4 0 1 3 2",
+            "expected": "8"
+      },
+      {
+            "input": "8\n0 3 0 1 0 2 0 4",
+            "expected": "12"
+      },
+      {
+            "input": "3\n10 0 10",
+            "expected": "10"
+      },
+      {
+            "input": "3\n1 0 1",
+            "expected": "1"
+      }
+],
+  },
+  {
+    id: 25,
+    title: "Word Break",
+    slug: "word-break",
+    level: 5,
+    difficulty: "Hard",
+    category: "Dynamic Programming",
+    xp: 120,
+    points: 250,
+    description: "Given a string s and a dictionary of words, return true if s can be segmented into a space-separated sequence of one or more dictionary words, and false otherwise. Words in the dictionary can be reused.",
+    inputFormat: "Line 1: string s. Line 2: integer k. Line 3: k space-separated dictionary words.",
+    outputFormat: "Print 'true' or 'false'.",
+    constraints: ["1 <= s.length <= 300","1 <= k <= 1000","1 <= word.length <= 20"],
+    examples: [
+      {
+            "input": "leetcode\n2\nleet code",
+            "output": "true"
+      },
+      {
+            "input": "applepenapple\n2\napple pen",
+            "output": "true"
+      },
+      {
+            "input": "catsandog\n5\ncats dog sand and cat",
+            "output": "false"
+      }
+],
+    hint: "Use dynamic programming where dp[i] indicates if the prefix s[0..i] can be segmented.",
+    starterCode: "import java.util.Scanner;\nimport java.util.HashSet;\nimport java.util.Set;\n\npublic class Main {\n\n    public static boolean wordBreak(String s, Set<String> wordDict) {\n        // Write your code here\n        return false;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String s = scanner.next();\n        int k = scanner.nextInt();\n        Set<String> wordDict = new HashSet<>();\n        for (int i = 0; i < k; i++) {\n            wordDict.add(scanner.next());\n        }\n        System.out.println(wordBreak(s, wordDict));\n    }\n}\n",
+    testCases: [
+      {
+            "input": "leetcode\n2\nleet code",
+            "expected": "true"
+      },
+      {
+            "input": "applepenapple\n2\napple pen",
+            "expected": "true"
+      },
+      {
+            "input": "catsandog\n5\ncats dog sand and cat",
+            "expected": "false"
+      },
+      {
+            "input": "cars\n3\ncar ca rs",
+            "expected": "true"
+      },
+      {
+            "input": "cb\n2\nc b",
+            "expected": "true"
+      },
+      {
+            "input": "a\n1\na",
+            "expected": "true"
+      },
+      {
+            "input": "a\n1\nb",
+            "expected": "false"
+      },
+      {
+            "input": "bb\n4\na b bbb bbbb",
+            "expected": "true"
+      },
+      {
+            "input": "goalspecial\n4\ngo goal goals special",
+            "expected": "true"
+      },
+      {
+            "input": "program\n2\npro gram",
+            "expected": "true"
+      },
+      {
+            "input": "codeclash\n2\ncode clash",
+            "expected": "true"
+      },
+      {
+            "input": "abcd\n4\na abc b cd",
+            "expected": "true"
+      },
+      {
+            "input": "pineapplepenapple\n5\napple pen applepen pine pineapple",
+            "expected": "true"
+      },
+      {
+            "input": "aaaaaaa\n2\naaaa aaa",
+            "expected": "true"
+      },
+      {
+            "input": "sanddog\n2\nsand dog",
+            "expected": "true"
+      },
+      {
+            "input": "mississippi\n4\nmiss is sip pi",
+            "expected": "true"
+      }
+],
+  },
+  {
+    id: 26,
+    title: "Sliding Window Maximum",
+    slug: "sliding-window-maximum",
+    level: 5,
+    difficulty: "Hard",
+    category: "Queue",
+    xp: 120,
+    points: 250,
+    description: "You are given an array of integers and a sliding window of size k moving from left to right. Return the max element in each window, printed space-separated.",
+    inputFormat: "First line contains n and k. Second line contains n space-separated integers.",
+    outputFormat: "Space-separated integers: maximums for each window.",
+    constraints: ["1 <= n <= 10^5","1 <= k <= n","-10^4 <= nums[i] <= 10^4"],
+    examples: [
+      {
+            "input": "8 3\n1 3 -1 -3 5 3 6 7",
+            "output": "3 3 5 5 6 7"
+      },
+      {
+            "input": "1 1\n1",
+            "output": "1"
+      }
+],
+    hint: "Use a Monotonic Deque storing indices in decreasing order of values.",
+    starterCode: "import java.util.Scanner;\nimport java.util.Deque;\nimport java.util.ArrayDeque;\n\npublic class Main {\n\n    public static int[] maxSlidingWindow(int[] nums, int k) {\n        // Write your code here\n        return new int[0];\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int k = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) {\n            nums[i] = scanner.nextInt();\n        }\n        int[] result = maxSlidingWindow(nums, k);\n        for (int i = 0; i < result.length; i++) {\n            System.out.print(result[i] + (i == result.length - 1 ? \"\" : \" \"));\n        }\n        System.out.println();\n    }\n}\n",
+    testCases: [
+      {
+            "input": "8 3\n1 3 -1 -3 5 3 6 7",
+            "expected": "3 3 5 5 6 7"
+      },
+      {
+            "input": "1 1\n1",
+            "expected": "1"
+      },
+      {
+            "input": "2 1\n1 -1",
+            "expected": "1 -1"
+      },
+      {
+            "input": "2 2\n9 11",
+            "expected": "11"
+      },
+      {
+            "input": "2 2\n4 -2",
+            "expected": "4"
+      },
+      {
+            "input": "3 2\n7 2 4",
+            "expected": "7 4"
+      },
+      {
+            "input": "6 3\n1 3 1 2 0 5",
+            "expected": "3 3 2 5"
+      },
+      {
+            "input": "10 4\n10 9 8 7 6 5 4 3 2 1",
+            "expected": "10 9 8 7 6 5 4"
+      },
+      {
+            "input": "10 3\n1 2 3 4 5 6 7 8 9 10",
+            "expected": "3 4 5 6 7 8 9 10"
+      },
+      {
+            "input": "5 2\n5 5 5 5 5",
+            "expected": "5 5 5 5"
+      },
+      {
+            "input": "5 3\n-4 2 -5 3 6",
+            "expected": "2 3 6"
+      },
+      {
+            "input": "11 4\n2 1 3 4 6 3 8 9 10 12 56",
+            "expected": "4 6 6 8 9 10 12 56"
+      },
+      {
+            "input": "5 2\n100 -100 200 -200 300",
+            "expected": "100 200 200 300"
+      },
+      {
+            "input": "6 1\n3 3 5 5 6 7",
+            "expected": "3 3 5 5 6 7"
+      },
+      {
+            "input": "10 4\n8 5 10 7 9 4 15 12 90 13",
+            "expected": "10 10 10 15 15 90 90"
+      },
+      {
+            "input": "2 2\n1 2",
+            "expected": "2"
+      }
+],
+  },
 ];
+
 
 export function getChallengeBySlug(slug, customChallenges = []) {
   return (

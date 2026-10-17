@@ -5,6 +5,7 @@
 
 :root,
 [data-theme="dark"] {
+  color-scheme: dark;
   /* Surfaces — Midnight Navy Palette (NO PURE BLACK #000000) */
   --bg: #111827;
   --bg-surface: #172033;
@@ -62,6 +63,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   /* Surfaces — Warm Ivory & Mist Gray (NO PURE WHITE #FFFFFF) */
   --bg: #F3EFE6; /* Warm Ivory */
   --bg-surface: #DDE2E5; /* Mist Gray */
@@ -102,6 +104,43 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* Universal Sleek Scrollbars — replaces native 17px Windows white strips */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 208, 212, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--copper);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Firefox thin scrollbars with dark transparent track */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201, 208, 212, 0.22) transparent;
+  }
 }
 
 html,
@@ -149,8 +188,10 @@ button {
   font-family: inherit;
 }
 
-code, pre, textarea.code-surface {
+code, pre, textarea.code-surface, .editor-textarea, textarea {
   font-family: var(--font-mono);
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "calt" 0, "dlig" 0 !important;
 }
 
 ::selection {

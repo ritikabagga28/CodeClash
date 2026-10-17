@@ -11,6 +11,7 @@ import Achievements from "./pages/Achievements";
 import ProgressPage from "./pages/Progress";
 import Login from "./pages/Login";
 import SettingsPage from "./pages/Settings";
+import JavaTheory from "./pages/JavaTheory";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
       <main className="app-main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/theory" element={<JavaTheory />} />
           <Route
             path="/dashboard"
             element={

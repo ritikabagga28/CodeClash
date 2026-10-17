@@ -25,7 +25,25 @@ const AppContext = createContext(null);
 function loadProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...defaultProgress, ...JSON.parse(raw) } : defaultProgress;
+    if (!raw) return defaultProgress;
+    const parsed = JSON.parse(raw);
+    let completedChallengeIds = Array.isArray(parsed.completedChallengeIds)
+      ? parsed.completedChallengeIds
+      : [];
+
+    // Sanitize: Fix erroneous challenge 26 completion
+    // Problem 26 (Sliding Window Maximum) may have been marked as completed
+    // because ID 26 was temporarily mapped to Sum of Two Numbers during earlier ID updates.
+    if (completedChallengeIds.includes(26)) {
+      if (parsed.lastResult?.title !== "Sliding Window Maximum") {
+        completedChallengeIds = completedChallengeIds.filter((id) => id !== 26);
+        if (parsed.lastResult?.title === "Sum of Two Numbers" && !completedChallengeIds.includes(1)) {
+          completedChallengeIds.push(1);
+        }
+      }
+    }
+
+    return { ...defaultProgress, ...parsed, completedChallengeIds };
   } catch {
     return defaultProgress;
   }
@@ -59,6 +77,28 @@ export function AppProvider({ children }) {
   const [customChallenges, setCustomChallenges] = useState(loadCustomChallenges);
   const [auth, setAuth] = useState(loadAuth);
   const [theme, setTheme] = useState(loadTheme);
+
+  // Clear any cached invalid challenge 26 completion from current state and localStorage
+  useEffect(() => {
+    setProgress((prev) => {
+      if (
+        prev.completedChallengeIds.includes(26) &&
+        prev.lastResult?.title !== "Sliding Window Maximum"
+      ) {
+        const cleaned = prev.completedChallengeIds.filter((id) => id !== 26);
+        const hasOne =
+          prev.lastResult?.title === "Sum of Two Numbers" && !cleaned.includes(1)
+            ? [...cleaned, 1]
+            : cleaned;
+        const next = { ...prev, completedChallengeIds: hasOne };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch {}
+        return next;
+      }
+      return prev;
+    });
+  }, []);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
