@@ -1,0 +1,56 @@
+/* ==========================================================================
+   SplitText Component Styles
+   Supports character, word, and line level splits with 3D perspective,
+   crisp clipping, and hardware-accelerated animations.
+   ========================================================================== */
+
+.split-text-root {
+  display: inline-block;
+  perspective: 1000px;
+  vertical-align: top;
+}
+
+h1.split-text-root,
+h2.split-text-root,
+h3.split-text-root,
+h4.split-text-root,
+p.split-text-root,
+div.split-text-root {
+  display: block;
+}
+
+.split-word-wrapper {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.split-char-wrapper {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform-origin: 50% 100%;
+}
+
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform-origin: 50% 100%;
+}
+
+.split-space {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* Subtle glowing accent when split text is revealed */
+.split-text-root.glow-reveal .split-char {
+  text-shadow: 0 0 16px rgba(184, 115, 51, 0.35);
+}

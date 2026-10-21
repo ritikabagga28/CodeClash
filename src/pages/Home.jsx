@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -8,13 +9,41 @@ import {
   Code2,
   Crown,
   Target,
-  Sparkles
+  Sparkles,
+  BookOpen,
+  Terminal,
+  Grid,
+  List,
+  Link as LinkIcon,
+  Layers,
+  FileText,
+  Key,
+  Database,
 } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SwordClashVisual from "../components/SwordClashVisual";
 import Logo from "../components/Logo";
+import SplitText from "../components/SplitText";
 import { useApp } from "../context/AppContext";
 import { CHALLENGES } from "../data/challenges";
+import { JAVA_THEORY_TOPICS } from "../data/javaTheory";
 import "./Home.css";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+const THEORY_ICONS = {
+  input: Terminal,
+  array: Grid,
+  list: List,
+  linkedList: LinkIcon,
+  queue: Layers,
+  "string-builder": FileText,
+  hashmap: Key,
+  hashset: Database,
+};
 
 const HOW_IT_WORKS_STEPS = [
   {
@@ -66,6 +95,35 @@ export default function Home() {
   const { customChallenges } = useApp();
   const allChallenges = [...CHALLENGES, ...customChallenges];
   const featuredChallenges = allChallenges.slice(0, 5);
+
+  const theorySectionRef = useRef(null);
+
+  useEffect(() => {
+    if (!theorySectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".theory-home-card",
+        { opacity: 0, y: 35, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".theory-home-grid",
+            start: "top 85%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        }
+      );
+    }, theorySectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <div className="home-page-wrapper">
@@ -245,12 +303,91 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. CHALLENGES SECTION */}
+      {/* 4. JAVA THEORY SECTION */}
+      <section className="theory-home-section" id="theory-vault" ref={theorySectionRef}>
+        <div className="section-container">
+          <div className="theory-home-header">
+            <div>
+              <span className="section-eyebrow">03 · JAVA THEORY VAULT</span>
+              <h2 className="section-title-editorial">
+                <SplitText
+                  text="Master core Java theory"
+                  type="chars"
+                  animation="3d-rise"
+                  triggerOnScroll={true}
+                />
+                <br />
+                <span className="philosophy-accent spirit-text-glow">before entering the duel.</span>
+              </h2>
+              <SplitText
+                text="Asymptotic operational costs, syntax cheat-sheets, and instant runnable examples across all 8 essential Java building blocks."
+                as="p"
+                className="theory-home-sub"
+                type="words"
+                animation="slide-up"
+                triggerOnScroll={true}
+              />
+            </div>
+            <Link to="/theory" className="view-all-link">
+              <span>EXPLORE ALL MODULES</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="theory-home-grid">
+            {JAVA_THEORY_TOPICS.map((topic) => {
+              const IconComp = THEORY_ICONS[topic.id] || Terminal;
+              const primarySyntax = topic.syntaxTable[0]?.syntax || "Java API Method";
+
+              return (
+                <Link
+                  to="/theory"
+                  className="theory-home-card"
+                  key={topic.id}
+                  title={`Open ${topic.title} in Java Theory documentation`}
+                >
+                  <div>
+                    <div className="theory-home-card-top">
+                      <div className="theory-home-card-icon">
+                        <IconComp size={18} />
+                      </div>
+                      <span className="theory-home-card-badge">{topic.badge}</span>
+                    </div>
+
+                    <h3 className="theory-home-card-title">{topic.title}</h3>
+                    <p className="theory-home-card-desc">{topic.brief}</p>
+                  </div>
+
+                  <div>
+                    <div className="theory-home-card-syntax">
+                      <code>{primarySyntax}</code>
+                    </div>
+                    <div className="theory-home-card-link">
+                      <span>STUDY MODULE</span>
+                      <ArrowRight size={12} />
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="theory-home-footer">
+            <Link to="/theory" className="btn-primary-clash heroic">
+              <BookOpen size={16} />
+              <span>ACCESS FULL JAVA THEORY REPOSITORY (8 MODULES)</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. CHALLENGES SECTION */}
       <section className="challenges-home-section">
         <div className="section-container">
           <div className="challenges-home-header">
             <div>
-              <span className="section-eyebrow">03 · BATTLEGROUND</span>
+              <span className="section-eyebrow">04 · BATTLEGROUND</span>
               <h2 className="section-title-editorial">Featured Challenges</h2>
             </div>
             <Link to="/challenges" className="view-all-link">
@@ -306,12 +443,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. LIVE LEADERBOARD */}
+      {/* 6. LIVE LEADERBOARD */}
       <section className="leaderboard-home-section">
         <div className="section-container">
           <div className="leaderboard-header">
             <div>
-              <span className="section-eyebrow">04 · STANDINGS</span>
+              <span className="section-eyebrow">05 · STANDINGS</span>
               <h2 className="section-title-editorial">Live Tournament Leaderboard</h2>
             </div>
             <div className="live-indicator">
