@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { Suspense, lazy, useState, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import {
   ChevronLeft,
@@ -13,6 +13,7 @@ import {
   Lightbulb,
   Table,
   Flame,
+  Sparkles,
 } from "lucide-react";
 import Badge from "../components/Badge";
 import CodeEditor from "../components/CodeEditor";
@@ -23,6 +24,8 @@ import { JAVA_THEORY_TOPICS } from "../data/javaTheory";
 import { runAgainstTestCases } from "../utils/compiler";
 import { getWeeklyChallenge } from "../utils/weeklyChallenge";
 import "./Problem.css";
+
+const AiAssistantPanel = lazy(() => import("../components/AiAssistantPanel"));
 
 const RUN_SAMPLE_SIZE = 3;
 
@@ -57,6 +60,12 @@ function ProblemContent({ slug }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasChecked, setHasChecked] = useState(false);
   const [gradingProgress, setGradingProgress] = useState(null);
+  const [isAiOpen, setIsAiOpen] = useState(false);
+
+  const firstFailedTest = useMemo(
+    () => (hasChecked ? results.find((r) => r.passed === false) || null : null),
+    [hasChecked, results]
+  );
 
   // Left sliding window state for Java Theory
   const [isTheoryDrawerOpen, setIsTheoryDrawerOpen] = useState(false);
@@ -330,15 +339,26 @@ function ProblemContent({ slug }) {
           <ChevronLeft size={16} />
           All challenges
         </Link>
-        <button
-          type="button"
-          onClick={() => setIsTheoryDrawerOpen(true)}
-          className="problem-theory-link"
-          title="Open Java Theory sliding window"
-        >
-          <BookOpen size={14} />
-          <span>Java Theory</span>
-        </button>
+        <div className="problem-top-actions">
+          <button
+            type="button"
+            onClick={() => setIsAiOpen((open) => !open)}
+            className={`problem-ai-link${isAiOpen ? " active" : ""}`}
+            title="Toggle limited AI Mentor"
+          >
+            <Sparkles size={14} />
+            <span>AI Mentor</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsTheoryDrawerOpen(true)}
+            className="problem-theory-link"
+            title="Open Java Theory sliding window"
+          >
+            <BookOpen size={14} />
+            <span>Java Theory</span>
+          </button>
+        </div>
       </div>
 
       <div className="problem-layout">
@@ -409,6 +429,18 @@ function ProblemContent({ slug }) {
         </div>
 
         <div className="problem-editor-panel">
+          {isAiOpen && (
+            <Suspense fallback={<div className="problem-ai-loading">Loading AI Mentor...</div>}>
+              <AiAssistantPanel
+                challenge={challenge}
+                code={code}
+                compileError={compileError}
+                failedTest={firstFailedTest}
+                onClose={() => setIsAiOpen(false)}
+              />
+            </Suspense>
+          )}
+
           <CodeEditor
             code={code}
             onChange={setCode}
