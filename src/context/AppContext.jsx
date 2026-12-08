@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, useMemo } from "react";
-import { levelForXp, nextLevelForXp } from "../data/challenges";
+import { CHALLENGES, levelForXp, nextLevelForXp } from "../data/challenges";
 import { getActiveSession, saveActiveSession, clearActiveSession } from "../services/authService";
+import { getWeeklyChallenge } from "../utils/weeklyChallenge";
 
 // ============================================================================
 // Single source of truth for "player" progress and theme state.
@@ -14,6 +15,7 @@ const defaultProgress = {
   xp: 0,
   points: 0,
   completedChallengeIds: [],
+  completedWeeklyKeys: [],
   streak: 1,
   lastResult: null, // { challengeId, xpEarned, pointsEarned, passed, total }
 };
@@ -43,7 +45,11 @@ function loadProgress() {
       }
     }
 
-    return { ...defaultProgress, ...parsed, completedChallengeIds };
+    const completedWeeklyKeys = Array.isArray(parsed.completedWeeklyKeys)
+      ? parsed.completedWeeklyKeys
+      : [];
+
+    return { ...defaultProgress, ...parsed, completedChallengeIds, completedWeeklyKeys };
   } catch {
     return defaultProgress;
   }
@@ -119,10 +125,25 @@ export function AppProvider({ children }) {
 
   const completeChallenge = useCallback((challenge, { passedCount, totalCount }) => {
     const allPassed = passedCount === totalCount;
+    const weekly = getWeeklyChallenge(CHALLENGES);
+
     setProgress((prev) => {
       const alreadyDone = prev.completedChallengeIds.includes(challenge.id);
-      const xpEarned = allPassed && !alreadyDone ? challenge.xp : 0;
-      const pointsEarned = allPassed && !alreadyDone ? challenge.points : 0;
+      const prevWeeklyKeys = Array.isArray(prev.completedWeeklyKeys)
+        ? prev.completedWeeklyKeys
+        : [];
+      const isWeeklyMatch = weekly && weekly.challenge?.id === challenge.id;
+      const weeklyAlreadyDone = isWeeklyMatch && prevWeeklyKeys.includes(weekly.weekKey);
+
+      const weeklyBonusXp = allPassed && isWeeklyMatch && !weeklyAlreadyDone ? weekly.bonusXp : 0;
+      const weeklyBonusPoints =
+        allPassed && isWeeklyMatch && !weeklyAlreadyDone ? weekly.bonusPoints : 0;
+
+      const baseXp = allPassed && !alreadyDone ? challenge.xp : 0;
+      const basePoints = allPassed && !alreadyDone ? challenge.points : 0;
+      const xpEarned = baseXp + weeklyBonusXp;
+      const pointsEarned = basePoints + weeklyBonusPoints;
+
       return {
         ...prev,
         xp: prev.xp + xpEarned,
@@ -130,11 +151,17 @@ export function AppProvider({ children }) {
         completedChallengeIds: allPassed
           ? Array.from(new Set([...prev.completedChallengeIds, challenge.id]))
           : prev.completedChallengeIds,
+        completedWeeklyKeys:
+          allPassed && isWeeklyMatch
+            ? Array.from(new Set([...prevWeeklyKeys, weekly.weekKey]))
+            : prevWeeklyKeys,
         lastResult: {
           challengeId: challenge.id,
           title: challenge.title,
           xpEarned,
           pointsEarned,
+          weeklyBonusXp,
+          weeklyBonusPoints,
           passed: allPassed,
           passedCount,
           totalCount,

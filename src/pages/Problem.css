@@ -78,7 +78,24 @@
 .problem-panel-header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
+}
+
+.problem-weekly-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  background: var(--crimson-glow);
+  border: 1px solid var(--crimson);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
 }
 
 .problem-title {

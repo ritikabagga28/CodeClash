@@ -77,6 +77,22 @@
   color: var(--accent-light);
 }
 
+.result-weekly-bonus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--crimson);
+  background: var(--crimson-glow);
+  border: 1px solid var(--crimson);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
 .result-testline {
   display: flex;
   align-items: center;

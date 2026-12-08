@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useLocation, Link, useNavigate } from "react-router-dom";
-import { PartyPopper, Zap, Trophy, CheckCircle2, ArrowRight, LayoutDashboard } from "lucide-react";
+import { PartyPopper, Zap, Trophy, CheckCircle2, ArrowRight, LayoutDashboard, Flame } from "lucide-react";
 import Button from "../components/Button";
 import ProgressBar from "../components/ProgressBar";
 import { useApp } from "../context/AppContext";
@@ -59,6 +59,16 @@ export default function LevelComplete() {
             <span>+{progress.lastResult?.pointsEarned ?? 0} Points</span>
           </div>
         </div>
+
+        {(progress.lastResult?.weeklyBonusXp ?? 0) > 0 && (
+          <div className="result-weekly-bonus">
+            <Flame size={14} />
+            <span>
+              Includes +{progress.lastResult.weeklyBonusXp} Weekly Bonus XP &amp; +
+              {progress.lastResult.weeklyBonusPoints} Bonus Points!
+            </span>
+          </div>
+        )}
 
         <div className="result-testline">
           <CheckCircle2 size={16} color={allPassed ? "var(--success)" : "var(--fail)"} />

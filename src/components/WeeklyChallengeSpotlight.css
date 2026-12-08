@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Weekly Challenge Spotlight Widget
+   ========================================================================== */
+
+.weekly-spotlight {
+  position: relative;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--crimson);
+  border-radius: var(--radius-sm);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.weekly-spotlight::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 240px;
+  height: 100%;
+  background: radial-gradient(circle at top right, var(--crimson-glow), transparent 70%);
+  pointer-events: none;
+}
+
+.weekly-spotlight-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.weekly-spotlight-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.weekly-spotlight-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.weekly-spotlight-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.weekly-spotlight-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.weekly-spotlight-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.weekly-spotlight-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 660px;
+  line-height: 1.5;
+}
+
+.weekly-spotlight-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.weekly-spotlight-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.weekly-spotlight-bonus {
+  color: var(--copper-light);
+  font-weight: 700;
+}
+
+.weekly-spotlight-cleared {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--success);
+  font-weight: 700;
+}
+
+.weekly-spotlight-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.weekly-spotlight-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--crimson);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--crimson);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.weekly-spotlight-cta:hover {
+  background: var(--crimson-hover);
+  transform: translateY(-1px);
+}
+
+.weekly-spotlight-archive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.weekly-spotlight-archive-link:hover {
+  color: var(--text-primary);
+}
+
+/* Skeleton Loader for Lazy Loading */
+.weekly-spotlight-skeleton {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-metallic);
+  border-radius: var(--radius-sm);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-line {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    var(--bg-card) 50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-sweep 1.5s infinite linear;
+}
+
+.skeleton-line-sm {
+  height: 14px;
+  width: 220px;
+}
+
+.skeleton-line-lg {
+  height: 24px;
+  width: 340px;
+  max-width: 100%;
+}
+
+.skeleton-line-md {
+  height: 16px;
+  width: 480px;
+  max-width: 100%;
+}
+
+@media (max-width: 820px) {
+  .weekly-spotlight {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .weekly-spotlight-actions {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

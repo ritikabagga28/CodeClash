@@ -1,11 +1,15 @@
+import { Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
 import { Zap, Trophy, CheckCircle2, Flame, ArrowRight, Shield } from "lucide-react";
 import StatCard from "../components/StatCard";
 import ProgressBar from "../components/ProgressBar";
 import LevelCard from "../components/LevelCard";
+import WeeklySpotlightSkeleton from "../components/WeeklySpotlightSkeleton";
 import { useApp } from "../context/AppContext";
 import { CHALLENGES, LEVELS } from "../data/challenges";
 import "./Dashboard.css";
+
+const WeeklyChallengeSpotlight = lazy(() => import("../components/WeeklyChallengeSpotlight"));
 
 export default function Dashboard() {
   const { progress, level, xpIntoLevel, xpForNextLevel, customChallenges, auth } = useApp();
@@ -36,6 +40,10 @@ export default function Dashboard() {
         <StatCard icon={CheckCircle2} tone="success" value={progress.points.toLocaleString()} label="Points" />
         <StatCard icon={Flame} tone="blue" value={progress.completedChallengeIds.length} label="Solved" />
       </section>
+
+      <Suspense fallback={<WeeklySpotlightSkeleton />}>
+        <WeeklyChallengeSpotlight />
+      </Suspense>
 
       <section className="dashboard-xp-card">
         <div className="dashboard-xp-header">

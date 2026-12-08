@@ -1,6 +1,8 @@
+import { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import WeeklySpotlightSkeleton from "./components/WeeklySpotlightSkeleton";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import Challenges from "./pages/Challenges";
@@ -14,6 +16,8 @@ import SettingsPage from "./pages/Settings";
 import JavaTheory from "./pages/JavaTheory";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+const WeeklyChallenge = lazy(() => import("./pages/WeeklyChallenge"));
+
 export default function App() {
   return (
     <div className="app-shell">
@@ -22,6 +26,14 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/theory" element={<JavaTheory />} />
+          <Route
+            path="/weekly"
+            element={
+              <Suspense fallback={<WeeklySpotlightSkeleton variant="page" />}>
+                <WeeklyChallenge />
+              </Suspense>
+            }
+          />
           <Route
             path="/dashboard"
             element={

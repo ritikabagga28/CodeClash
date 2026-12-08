@@ -22,6 +22,7 @@ export default function Footer() {
           <div className="footer-col">
             <span className="footer-col-title">Championship</span>
             <Link to="/challenges">Challenges</Link>
+            <Link to="/weekly">Weekly Challenge</Link>
             <Link to="/dashboard">Leaderboard</Link>
             <Link to="/progress">Progress</Link>
             <Link to="/achievements">Achievements</Link>

@@ -12,6 +12,7 @@ import {
   Search,
   Lightbulb,
   Table,
+  Flame,
 } from "lucide-react";
 import Badge from "../components/Badge";
 import CodeEditor from "../components/CodeEditor";
@@ -20,12 +21,17 @@ import { useApp } from "../context/AppContext";
 import { CHALLENGES } from "../data/challenges";
 import { JAVA_THEORY_TOPICS } from "../data/javaTheory";
 import { runAgainstTestCases } from "../utils/compiler";
+import { getWeeklyChallenge } from "../utils/weeklyChallenge";
 import "./Problem.css";
 
 const RUN_SAMPLE_SIZE = 3;
 
 export default function Problem() {
   const { slug } = useParams();
+  return <ProblemContent key={slug} slug={slug} />;
+}
+
+function ProblemContent({ slug }) {
   const navigate = useNavigate();
   const { customChallenges, completeChallenge, progress } = useApp();
 
@@ -34,7 +40,13 @@ export default function Problem() {
     [slug, customChallenges]
   );
 
-  const sampleCases = challenge ? challenge.testCases.slice(0, RUN_SAMPLE_SIZE) : [];
+  const sampleCases = useMemo(
+    () => (challenge ? challenge.testCases.slice(0, RUN_SAMPLE_SIZE) : []),
+    [challenge]
+  );
+
+  const weekly = useMemo(() => getWeeklyChallenge(CHALLENGES), []);
+  const isWeeklyChallenge = Boolean(challenge && weekly?.challenge?.id === challenge.id);
 
   const [code, setCode] = useState(challenge?.starterCode || "");
   const [results, setResults] = useState(
@@ -333,6 +345,11 @@ export default function Problem() {
         <div className="problem-panel">
           <div className="problem-panel-header">
             <Badge tone={challenge.difficulty.toLowerCase()}>{challenge.difficulty}</Badge>
+            {isWeeklyChallenge && (
+              <span className="problem-weekly-pill">
+                <Flame size={12} /> Weekly Clash (+{weekly.bonusXp} Bonus XP)
+              </span>
+            )}
             {isAlreadyCompleted && <Badge tone="success">Completed</Badge>}
             <Badge tone="xp">+{challenge.xp} XP</Badge>
           </div>

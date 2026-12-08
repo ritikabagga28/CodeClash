@@ -2451,6 +2451,1179 @@ public class Main {
       }
 ],
   },
+  {
+    "id": 27,
+    "title": "Check Prime Number",
+    "slug": "check-prime-number",
+    "level": 1,
+    "difficulty": "Easy",
+    "category": "Basics",
+    "xp": 50,
+    "points": 100,
+    "description": "Given an integer n, determine whether it is a prime number. A prime number is greater than 1 and has no positive divisors other than 1 and itself.",
+    "inputFormat": "A single integer n.",
+    "outputFormat": "Print true if n is prime, otherwise false.",
+    "constraints": [
+      "-10^6 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "7",
+        "output": "true"
+      },
+      {
+        "input": "12",
+        "output": "false"
+      }
+    ],
+    "hint": "Check divisibility only up to sqrt(n). Numbers <= 1 are not prime.",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static boolean isPrime(int n) {\n        // Write your code here\n        return false;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        System.out.println(isPrime(n));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "7",
+        "expected": "true"
+      },
+      {
+        "input": "12",
+        "expected": "false"
+      },
+      {
+        "input": "1",
+        "expected": "false"
+      },
+      {
+        "input": "0",
+        "expected": "false"
+      },
+      {
+        "input": "-5",
+        "expected": "false"
+      },
+      {
+        "input": "2",
+        "expected": "true"
+      },
+      {
+        "input": "3",
+        "expected": "true"
+      },
+      {
+        "input": "4",
+        "expected": "false"
+      },
+      {
+        "input": "9",
+        "expected": "false"
+      },
+      {
+        "input": "17",
+        "expected": "true"
+      },
+      {
+        "input": "25",
+        "expected": "false"
+      },
+      {
+        "input": "97",
+        "expected": "true"
+      },
+      {
+        "input": "100",
+        "expected": "false"
+      },
+      {
+        "input": "997",
+        "expected": "true"
+      },
+      {
+        "input": "1000000007",
+        "expected": "true"
+      },
+      {
+        "input": "999999937",
+        "expected": "true"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Move Zeroes to End",
+    "slug": "move-zeroes",
+    "level": 1,
+    "difficulty": "Easy",
+    "category": "Arrays",
+    "xp": 60,
+    "points": 110,
+    "description": "Given an integer array nums, move all 0s to the end of the array while maintaining the relative order of the non-zero elements.",
+    "inputFormat": "First line contains n. Second line contains n space-separated integers.",
+    "outputFormat": "Print the updated array as n space-separated integers.",
+    "constraints": [
+      "1 <= n <= 10^4",
+      "-10^5 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "5\n0 1 0 3 12",
+        "output": "1 3 12 0 0"
+      }
+    ],
+    "hint": "Use a write pointer to place non-zero elements at the front, then fill the rest with zeros.",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void moveZeroes(int[] nums) {\n        // Write your code here\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = scanner.nextInt();\n        moveZeroes(nums);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(nums[i]);\n        }\n        System.out.println(sb.toString());\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "5\n0 1 0 3 12",
+        "expected": "1 3 12 0 0"
+      },
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "1\n5",
+        "expected": "5"
+      },
+      {
+        "input": "4\n0 0 0 0",
+        "expected": "0 0 0 0"
+      },
+      {
+        "input": "4\n1 2 3 4",
+        "expected": "1 2 3 4"
+      },
+      {
+        "input": "6\n0 0 1 0 2 0",
+        "expected": "1 2 0 0 0 0"
+      },
+      {
+        "input": "5\n-1 0 -2 0 3",
+        "expected": "-1 -2 3 0 0"
+      },
+      {
+        "input": "7\n4 0 5 0 0 6 7",
+        "expected": "4 5 6 7 0 0 0"
+      },
+      {
+        "input": "3\n10 20 0",
+        "expected": "10 20 0"
+      },
+      {
+        "input": "3\n0 0 9",
+        "expected": "9 0 0"
+      },
+      {
+        "input": "6\n1 0 2 0 3 0",
+        "expected": "1 2 3 0 0 0"
+      },
+      {
+        "input": "5\n-5 0 5 0 -10",
+        "expected": "-5 5 -10 0 0"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Fibonacci Number",
+    "slug": "fibonacci-number",
+    "level": 1,
+    "difficulty": "Easy",
+    "category": "Basics",
+    "xp": 50,
+    "points": 100,
+    "description": "The Fibonacci sequence starts with F(0) = 0, F(1) = 1, and F(n) = F(n - 1) + F(n - 2) for n > 1. Given n, return F(n).",
+    "inputFormat": "A single integer n.",
+    "outputFormat": "A single integer: F(n).",
+    "constraints": [
+      "0 <= n <= 45"
+    ],
+    "examples": [
+      {
+        "input": "4",
+        "output": "3"
+      },
+      {
+        "input": "10",
+        "output": "55"
+      }
+    ],
+    "hint": "Use an iterative loop tracking the previous two values in O(n) time and O(1) space.",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static long fib(int n) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        System.out.println(fib(n));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "0",
+        "expected": "0"
+      },
+      {
+        "input": "1",
+        "expected": "1"
+      },
+      {
+        "input": "2",
+        "expected": "1"
+      },
+      {
+        "input": "3",
+        "expected": "2"
+      },
+      {
+        "input": "4",
+        "expected": "3"
+      },
+      {
+        "input": "5",
+        "expected": "5"
+      },
+      {
+        "input": "6",
+        "expected": "8"
+      },
+      {
+        "input": "10",
+        "expected": "55"
+      },
+      {
+        "input": "15",
+        "expected": "610"
+      },
+      {
+        "input": "20",
+        "expected": "6765"
+      },
+      {
+        "input": "30",
+        "expected": "832040"
+      },
+      {
+        "input": "40",
+        "expected": "102334155"
+      },
+      {
+        "input": "45",
+        "expected": "1134903170"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Second Largest Element",
+    "slug": "second-largest-element",
+    "level": 2,
+    "difficulty": "Easy",
+    "category": "Arrays",
+    "xp": 75,
+    "points": 125,
+    "description": "Given an array of n integers, find the second largest distinct integer in the array. If no such element exists (e.g., all elements are equal), print -1.",
+    "inputFormat": "First line contains n. Second line contains n space-separated integers.",
+    "outputFormat": "A single integer: the second largest distinct value, or -1.",
+    "constraints": [
+      "1 <= n <= 10^5",
+      "-10^9 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "5\n12 35 1 10 34",
+        "output": "34"
+      },
+      {
+        "input": "3\n10 10 10",
+        "output": "-1"
+      }
+    ],
+    "hint": "Track two variables: largest and secondLargest initialized to Long.MIN_VALUE, updating both carefully when encountering larger or intermediate distinct values.",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static int secondLargest(int[] nums) {\n        // Write your code here\n        return -1;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = scanner.nextInt();\n        System.out.println(secondLargest(nums));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "5\n12 35 1 10 34",
+        "expected": "34"
+      },
+      {
+        "input": "3\n10 10 10",
+        "expected": "-1"
+      },
+      {
+        "input": "1\n42",
+        "expected": "-1"
+      },
+      {
+        "input": "2\n5 10",
+        "expected": "5"
+      },
+      {
+        "input": "2\n-5 -2",
+        "expected": "-5"
+      },
+      {
+        "input": "4\n-10 -20 -30 -40",
+        "expected": "-20"
+      },
+      {
+        "input": "6\n5 5 4 4 3 3",
+        "expected": "4"
+      },
+      {
+        "input": "5\n1 2 3 4 5",
+        "expected": "4"
+      },
+      {
+        "input": "5\n5 4 3 2 1",
+        "expected": "4"
+      },
+      {
+        "input": "4\n0 -1 -1 0",
+        "expected": "-1"
+      },
+      {
+        "input": "6\n100 99 100 98 99 97",
+        "expected": "99"
+      },
+      {
+        "input": "3\n-1000000000 0 1000000000",
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Majority Element",
+    "slug": "majority-element",
+    "level": 2,
+    "difficulty": "Easy",
+    "category": "HashMap",
+    "xp": 75,
+    "points": 125,
+    "description": "Given an array nums of size n, return the majority element. The majority element is the element that appears strictly more than n / 2 times. You may assume that a majority element always exists.",
+    "inputFormat": "First line contains n. Second line contains n space-separated integers.",
+    "outputFormat": "A single integer: the majority element.",
+    "constraints": [
+      "1 <= n <= 5 * 10^4",
+      "-10^9 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "7\n2 2 1 1 1 2 2",
+        "output": "2"
+      }
+    ],
+    "hint": "Try Boyer-Moore Voting Algorithm for O(n) time and O(1) space, or count frequencies with a HashMap.",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static int majorityElement(int[] nums) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = scanner.nextInt();\n        System.out.println(majorityElement(nums));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "7\n2 2 1 1 1 2 2",
+        "expected": "2"
+      },
+      {
+        "input": "3\n3 2 3",
+        "expected": "3"
+      },
+      {
+        "input": "1\n9",
+        "expected": "9"
+      },
+      {
+        "input": "5\n1 1 1 2 3",
+        "expected": "1"
+      },
+      {
+        "input": "5\n-1 -1 2 -1 3",
+        "expected": "-1"
+      },
+      {
+        "input": "6\n4 4 4 4 1 2",
+        "expected": "4"
+      },
+      {
+        "input": "7\n6 5 5 6 5 5 6",
+        "expected": "5"
+      },
+      {
+        "input": "5\n0 0 0 1 2",
+        "expected": "0"
+      },
+      {
+        "input": "9\n7 7 5 7 5 1 5 7 7",
+        "expected": "7"
+      },
+      {
+        "input": "3\n-100 50 -100",
+        "expected": "-100"
+      },
+      {
+        "input": "4\n8 8 8 2",
+        "expected": "8"
+      },
+      {
+        "input": "5\n10 20 10 20 10",
+        "expected": "10"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Product of Array Except Self",
+    "slug": "product-except-self",
+    "level": 2,
+    "difficulty": "Medium",
+    "category": "Arrays",
+    "xp": 100,
+    "points": 150,
+    "description": "Given an integer array nums, return an array answer such that answer[i] is equal to the product of all elements of nums except nums[i], without using division.",
+    "inputFormat": "First line contains n. Second line contains n space-separated integers.",
+    "outputFormat": "Print n space-separated integers.",
+    "constraints": [
+      "2 <= n <= 10^4",
+      "-30 <= nums[i] <= 30",
+      "The product fits in a 32-bit integer."
+    ],
+    "examples": [
+      {
+        "input": "4\n1 2 3 4",
+        "output": "24 12 8 6"
+      }
+    ],
+    "hint": "Compute prefix products from left to right, then multiply by suffix products from right to left.",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static int[] productExceptSelf(int[] nums) {\n        // Write your code here\n        return new int[nums.length];\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = scanner.nextInt();\n        int[] res = productExceptSelf(nums);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(res[i]);\n        }\n        System.out.println(sb.toString());\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "4\n1 2 3 4",
+        "expected": "24 12 8 6"
+      },
+      {
+        "input": "5\n-1 1 0 -3 3",
+        "expected": "0 0 9 0 0"
+      },
+      {
+        "input": "2\n5 10",
+        "expected": "10 5"
+      },
+      {
+        "input": "3\n0 0 5",
+        "expected": "0 0 0"
+      },
+      {
+        "input": "4\n2 2 2 2",
+        "expected": "8 8 8 8"
+      },
+      {
+        "input": "5\n-2 -3 -4 -5 -6",
+        "expected": "360 240 180 144 120"
+      },
+      {
+        "input": "3\n1 0 3",
+        "expected": "0 3 0"
+      },
+      {
+        "input": "6\n1 2 3 4 5 6",
+        "expected": "720 360 240 180 144 120"
+      },
+      {
+        "input": "4\n-1 -1 -1 -1",
+        "expected": "-1 -1 -1 -1"
+      },
+      {
+        "input": "5\n3 1 4 1 5",
+        "expected": "20 60 15 60 12"
+      },
+      {
+        "input": "4\n10 0 0 2",
+        "expected": "0 0 0 0"
+      },
+      {
+        "input": "4\n7 -2 3 -1",
+        "expected": "6 -21 14 -42"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Container With Most Water",
+    "slug": "container-with-most-water",
+    "level": 3,
+    "difficulty": "Medium",
+    "category": "Arrays",
+    "xp": 125,
+    "points": 175,
+    "description": "Given n non-negative integers height[0..n-1] representing vertical lines on the x-axis, find two lines that together with the x-axis form a container that holds the most water. Return the maximum area.",
+    "inputFormat": "First line contains n. Second line contains n space-separated non-negative integers.",
+    "outputFormat": "A single integer: maximum water area.",
+    "constraints": [
+      "2 <= n <= 10^5",
+      "0 <= height[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "9\n1 8 6 2 5 4 8 3 7",
+        "output": "49"
+      }
+    ],
+    "hint": "Start with two pointers at both ends and always move the pointer with the shorter line inward.",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static int maxArea(int[] height) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] height = new int[n];\n        for (int i = 0; i < n; i++) height[i] = scanner.nextInt();\n        System.out.println(maxArea(height));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "9\n1 8 6 2 5 4 8 3 7",
+        "expected": "49"
+      },
+      {
+        "input": "2\n1 1",
+        "expected": "1"
+      },
+      {
+        "input": "2\n0 10",
+        "expected": "0"
+      },
+      {
+        "input": "5\n4 3 2 1 4",
+        "expected": "16"
+      },
+      {
+        "input": "6\n1 2 4 3 2 1",
+        "expected": "6"
+      },
+      {
+        "input": "4\n1 2 1 2",
+        "expected": "4"
+      },
+      {
+        "input": "7\n2 3 4 5 18 17 6",
+        "expected": "17"
+      },
+      {
+        "input": "5\n10 9 8 7 6",
+        "expected": "24"
+      },
+      {
+        "input": "5\n6 7 8 9 10",
+        "expected": "24"
+      },
+      {
+        "input": "4\n0 0 0 0",
+        "expected": "0"
+      },
+      {
+        "input": "6\n5 5 5 5 5 5",
+        "expected": "25"
+      },
+      {
+        "input": "8\n3 9 3 4 7 2 12 6",
+        "expected": "45"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Group Anagrams Count",
+    "slug": "group-anagrams-count",
+    "level": 3,
+    "difficulty": "Medium",
+    "category": "HashMap",
+    "xp": 125,
+    "points": 175,
+    "description": "Given n lowercase strings, group all anagrams together and return the total number of distinct anagram groups.",
+    "inputFormat": "First line contains n. Second line contains n space-separated lowercase words.",
+    "outputFormat": "A single integer: the count of distinct anagram groups.",
+    "constraints": [
+      "1 <= n <= 10^4",
+      "1 <= word.length <= 50"
+    ],
+    "examples": [
+      {
+        "input": "6\neat tea tan ate nat bat",
+        "output": "3"
+      }
+    ],
+    "hint": "Sort each word's characters (or build a frequency signature string) and store unique keys in a HashSet.",
+    "starterCode": "import java.util.Scanner;\nimport java.util.Arrays;\nimport java.util.HashSet;\n\npublic class Main {\n\n    public static int countAnagramGroups(String[] words) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        String[] words = new String[n];\n        for (int i = 0; i < n; i++) words[i] = scanner.next();\n        System.out.println(countAnagramGroups(words));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "6\neat tea tan ate nat bat",
+        "expected": "3"
+      },
+      {
+        "input": "1\na",
+        "expected": "1"
+      },
+      {
+        "input": "4\nab ba cd dc",
+        "expected": "2"
+      },
+      {
+        "input": "5\nabc acb bac bca cab",
+        "expected": "1"
+      },
+      {
+        "input": "4\ncat dog bird fish",
+        "expected": "4"
+      },
+      {
+        "input": "6\nlisten silent enlist google gogole inlets",
+        "expected": "2"
+      },
+      {
+        "input": "3\na aa aaa",
+        "expected": "3"
+      },
+      {
+        "input": "5\nrat tar art star tars",
+        "expected": "2"
+      },
+      {
+        "input": "4\nx x x x",
+        "expected": "1"
+      },
+      {
+        "input": "6\nabc def ghi jkl mno pqr",
+        "expected": "6"
+      },
+      {
+        "input": "5\nloop pool polo lopo slow",
+        "expected": "2"
+      },
+      {
+        "input": "4\ndusty study state taste",
+        "expected": "2"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Coin Change Minimum",
+    "slug": "coin-change-minimum",
+    "level": 3,
+    "difficulty": "Medium",
+    "category": "Dynamic Programming",
+    "xp": 150,
+    "points": 200,
+    "description": "You are given coin denominations and a target amount. Return the fewest number of coins needed to make up that amount. If that amount cannot be made up, return -1.",
+    "inputFormat": "First line contains n and amount. Second line contains n space-separated coin denominations.",
+    "outputFormat": "A single integer: minimum number of coins, or -1.",
+    "constraints": [
+      "1 <= n <= 12",
+      "1 <= coins[i] <= 10^4",
+      "0 <= amount <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "3 11\n1 2 5",
+        "output": "3"
+      },
+      {
+        "input": "1 3\n2",
+        "output": "-1"
+      }
+    ],
+    "hint": "Bottom-up DP: dp[a] = min(dp[a], 1 + dp[a - coin]) initialized with amount + 1.",
+    "starterCode": "import java.util.Scanner;\nimport java.util.Arrays;\n\npublic class Main {\n\n    public static int coinChange(int[] coins, int amount) {\n        // Write your code here\n        return -1;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int amount = scanner.nextInt();\n        int[] coins = new int[n];\n        for (int i = 0; i < n; i++) coins[i] = scanner.nextInt();\n        System.out.println(coinChange(coins, amount));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "3 11\n1 2 5",
+        "expected": "3"
+      },
+      {
+        "input": "1 3\n2",
+        "expected": "-1"
+      },
+      {
+        "input": "1 0\n1",
+        "expected": "0"
+      },
+      {
+        "input": "3 6\n1 3 4",
+        "expected": "2"
+      },
+      {
+        "input": "4 27\n2 5 10 1",
+        "expected": "4"
+      },
+      {
+        "input": "2 7\n3 5",
+        "expected": "-1"
+      },
+      {
+        "input": "3 63\n1 5 10",
+        "expected": "9"
+      },
+      {
+        "input": "4 100\n1 5 10 25",
+        "expected": "4"
+      },
+      {
+        "input": "2 11\n4 6",
+        "expected": "-1"
+      },
+      {
+        "input": "3 30\n5 10 25",
+        "expected": "2"
+      },
+      {
+        "input": "3 14\n2 6 8",
+        "expected": "2"
+      },
+      {
+        "input": "3 15\n2 6 8",
+        "expected": "-1"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Longest Palindromic Substring Length",
+    "slug": "longest-palindromic-substring-length",
+    "level": 3,
+    "difficulty": "Medium",
+    "category": "Strings",
+    "xp": 130,
+    "points": 180,
+    "description": "Given a string s, find and return the length of the longest palindromic substring within s.",
+    "inputFormat": "One line containing a non-empty string s.",
+    "outputFormat": "A single integer: the length of the longest palindromic substring.",
+    "constraints": [
+      "1 <= s.length <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "babad",
+        "output": "3"
+      },
+      {
+        "input": "cbbd",
+        "output": "2"
+      }
+    ],
+    "hint": "Expand around each center (both odd-length i and even-length i, i+1) in O(n^2) time and O(1) space.",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static int longestPalindromeLength(String s) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String s = scanner.nextLine();\n        System.out.println(longestPalindromeLength(s));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "babad",
+        "expected": "3"
+      },
+      {
+        "input": "cbbd",
+        "expected": "2"
+      },
+      {
+        "input": "a",
+        "expected": "1"
+      },
+      {
+        "input": "ac",
+        "expected": "1"
+      },
+      {
+        "input": "racecar",
+        "expected": "7"
+      },
+      {
+        "input": "bananas",
+        "expected": "5"
+      },
+      {
+        "input": "forgeeksskeegfor",
+        "expected": "10"
+      },
+      {
+        "input": "abacdfgdcaba",
+        "expected": "3"
+      },
+      {
+        "input": "aaaaaaa",
+        "expected": "7"
+      },
+      {
+        "input": "abcdefg",
+        "expected": "1"
+      },
+      {
+        "input": "abbcccbbbcaaccbababcbcabca",
+        "expected": "7"
+      },
+      {
+        "input": "madamimadam",
+        "expected": "11"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Edit Distance",
+    "slug": "edit-distance",
+    "level": 4,
+    "difficulty": "Hard",
+    "category": "Dynamic Programming",
+    "xp": 200,
+    "points": 300,
+    "description": "Given two strings word1 and word2, return the minimum number of operations (insert a character, delete a character, or replace a character) required to convert word1 to word2.",
+    "inputFormat": "Two lines: first line is word1, second line is word2.",
+    "outputFormat": "A single integer: the minimum edit distance.",
+    "constraints": [
+      "0 <= word1.length, word2.length <= 500"
+    ],
+    "examples": [
+      {
+        "input": "horse\nros",
+        "output": "3"
+      },
+      {
+        "input": "intention\nexecution",
+        "output": "5"
+      }
+    ],
+    "hint": "Use a 2D DP table where dp[i][j] represents the edit distance between word1[0..i-1] and word2[0..j-1].",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static int minDistance(String word1, String word2) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String word1 = scanner.hasNextLine() ? scanner.nextLine() : \"\";\n        String word2 = scanner.hasNextLine() ? scanner.nextLine() : \"\";\n        System.out.println(minDistance(word1, word2));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "horse\nros",
+        "expected": "3"
+      },
+      {
+        "input": "intention\nexecution",
+        "expected": "5"
+      },
+      {
+        "input": "abc\nabc",
+        "expected": "0"
+      },
+      {
+        "input": "\nabc",
+        "expected": "3"
+      },
+      {
+        "input": "abc\n",
+        "expected": "3"
+      },
+      {
+        "input": "a\nb",
+        "expected": "1"
+      },
+      {
+        "input": "kitten\nsitting",
+        "expected": "3"
+      },
+      {
+        "input": "sunday\nsaturday",
+        "expected": "3"
+      },
+      {
+        "input": "algorithm\naltruistic",
+        "expected": "6"
+      },
+      {
+        "input": "code\nclash",
+        "expected": "4"
+      },
+      {
+        "input": "distance\nspringbok",
+        "expected": "9"
+      },
+      {
+        "input": "pneumonoultramicroscopicsilicovolcanoconiosis\nultramicroscopically",
+        "expected": "27"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Median of Two Sorted Arrays",
+    "slug": "median-of-two-sorted-arrays",
+    "level": 4,
+    "difficulty": "Hard",
+    "category": "Arrays",
+    "xp": 220,
+    "points": 320,
+    "description": "Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays formatted to 1 decimal place (e.g. 2.0 or 2.5).",
+    "inputFormat": "First line: m and n. Second line: m sorted integers (if m > 0). Third line: n sorted integers (if n > 0).",
+    "outputFormat": "A floating-point number formatted to 1 decimal place.",
+    "constraints": [
+      "0 <= m, n <= 1000",
+      "1 <= m + n <= 2000",
+      "-10^6 <= nums1[i], nums2[i] <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "2 1\n1 3\n2",
+        "output": "2.0"
+      },
+      {
+        "input": "2 2\n1 2\n3 4",
+        "output": "2.5"
+      }
+    ],
+    "hint": "Binary search on the smaller array to partition both arrays into left and right halves of equal size in O(log(min(m, n))).",
+    "starterCode": "import java.util.Scanner;\nimport java.util.Locale;\n\npublic class Main {\n\n    public static double findMedianSortedArrays(int[] nums1, int[] nums2) {\n        // Write your code here\n        return 0.0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int m = scanner.nextInt();\n        int n = scanner.nextInt();\n        int[] nums1 = new int[m];\n        for (int i = 0; i < m; i++) nums1[i] = scanner.nextInt();\n        int[] nums2 = new int[n];\n        for (int i = 0; i < n; i++) nums2[i] = scanner.nextInt();\n        System.out.printf(Locale.US, \"%.1f%n\", findMedianSortedArrays(nums1, nums2));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "2 1\n1 3\n2",
+        "expected": "2.0"
+      },
+      {
+        "input": "2 2\n1 2\n3 4",
+        "expected": "2.5"
+      },
+      {
+        "input": "0 1\n\n5",
+        "expected": "5.0"
+      },
+      {
+        "input": "2 0\n2 4\n",
+        "expected": "3.0"
+      },
+      {
+        "input": "2 2\n0 0\n0 0",
+        "expected": "0.0"
+      },
+      {
+        "input": "3 3\n1 3 5\n2 4 6",
+        "expected": "3.5"
+      },
+      {
+        "input": "3 4\n-5 -3 -1\n0 2 4 6",
+        "expected": "0.0"
+      },
+      {
+        "input": "4 2\n1 2 6 7\n3 4",
+        "expected": "3.5"
+      },
+      {
+        "input": "1 4\n100\n1 2 3 4",
+        "expected": "3.0"
+      },
+      {
+        "input": "5 5\n1 2 3 4 5\n6 7 8 9 10",
+        "expected": "5.5"
+      },
+      {
+        "input": "3 2\n10 20 30\n15 25",
+        "expected": "20.0"
+      },
+      {
+        "input": "2 2\n-10 -5\n-3 -1",
+        "expected": "-4.0"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Longest Increasing Subsequence",
+    "slug": "longest-increasing-subsequence",
+    "level": 4,
+    "difficulty": "Hard",
+    "category": "Dynamic Programming",
+    "xp": 180,
+    "points": 275,
+    "description": "Given an integer array nums, return the length of the longest strictly increasing subsequence.",
+    "inputFormat": "First line contains n. Second line contains n space-separated integers.",
+    "outputFormat": "A single integer: the length of the longest strictly increasing subsequence.",
+    "constraints": [
+      "1 <= n <= 2500",
+      "-10^4 <= nums[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "8\n10 9 2 5 3 7 101 18",
+        "output": "4"
+      }
+    ],
+    "hint": "Maintain a tails array with binary search for O(n log n), or use O(n^2) DP.",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n\n    public static int lengthOfLIS(int[] nums) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = scanner.nextInt();\n        System.out.println(lengthOfLIS(nums));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "8\n10 9 2 5 3 7 101 18",
+        "expected": "4"
+      },
+      {
+        "input": "6\n0 1 0 3 2 3",
+        "expected": "4"
+      },
+      {
+        "input": "7\n7 7 7 7 7 7 7",
+        "expected": "1"
+      },
+      {
+        "input": "1\n42",
+        "expected": "1"
+      },
+      {
+        "input": "5\n5 4 3 2 1",
+        "expected": "1"
+      },
+      {
+        "input": "5\n1 2 3 4 5",
+        "expected": "5"
+      },
+      {
+        "input": "9\n3 10 2 1 20 4 6 7 8",
+        "expected": "5"
+      },
+      {
+        "input": "6\n-5 -2 -3 0 4 2",
+        "expected": "4"
+      },
+      {
+        "input": "10\n1 3 6 7 9 4 10 5 6 12",
+        "expected": "7"
+      },
+      {
+        "input": "4\n4 10 4 3",
+        "expected": "2"
+      },
+      {
+        "input": "7\n10 22 9 33 21 50 41",
+        "expected": "4"
+      },
+      {
+        "input": "6\n-10 -5 -8 -3 -2 -1",
+        "expected": "5"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Largest Rectangle in Histogram",
+    "slug": "largest-rectangle-histogram",
+    "level": 5,
+    "difficulty": "Hard",
+    "category": "Stack",
+    "xp": 220,
+    "points": 320,
+    "description": "Given an array of integers heights representing the histogram's bar height where the width of each bar is 1, return the area of the largest rectangle in the histogram.",
+    "inputFormat": "First line contains n. Second line contains n space-separated non-negative integers.",
+    "outputFormat": "A single integer: the maximum rectangular area.",
+    "constraints": [
+      "1 <= n <= 10^5",
+      "0 <= heights[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "6\n2 1 5 6 2 3",
+        "output": "10"
+      }
+    ],
+    "hint": "Use a monotonic increasing stack of bar indices to compute the max area whenever a shorter bar appears.",
+    "starterCode": "import java.util.Scanner;\nimport java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Main {\n\n    public static int largestRectangleArea(int[] heights) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int[] heights = new int[n];\n        for (int i = 0; i < n; i++) heights[i] = scanner.nextInt();\n        System.out.println(largestRectangleArea(heights));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "6\n2 1 5 6 2 3",
+        "expected": "10"
+      },
+      {
+        "input": "2\n2 4",
+        "expected": "4"
+      },
+      {
+        "input": "1\n5",
+        "expected": "5"
+      },
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "5\n1 1 1 1 1",
+        "expected": "5"
+      },
+      {
+        "input": "5\n1 2 3 4 5",
+        "expected": "9"
+      },
+      {
+        "input": "5\n5 4 3 2 1",
+        "expected": "9"
+      },
+      {
+        "input": "4\n0 9 0 9",
+        "expected": "9"
+      },
+      {
+        "input": "7\n6 2 5 4 5 1 6",
+        "expected": "12"
+      },
+      {
+        "input": "6\n4 2 0 3 2 5",
+        "expected": "6"
+      },
+      {
+        "input": "5\n3 6 5 7 4",
+        "expected": "16"
+      },
+      {
+        "input": "6\n2 1 2 3 1 2",
+        "expected": "6"
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "title": "Subarray Sum Equals K",
+    "slug": "subarray-sum-equals-k",
+    "level": 5,
+    "difficulty": "Hard",
+    "category": "HashMap",
+    "xp": 190,
+    "points": 280,
+    "description": "Given an array of integers nums and an integer k, return the total number of continuous subarrays whose sum equals k.",
+    "inputFormat": "First line contains n and k. Second line contains n space-separated integers.",
+    "outputFormat": "A single integer: the number of subarrays summing to k.",
+    "constraints": [
+      "1 <= n <= 2 * 10^4",
+      "-1000 <= nums[i] <= 1000",
+      "-10^7 <= k <= 10^7"
+    ],
+    "examples": [
+      {
+        "input": "3 2\n1 1 1",
+        "output": "2"
+      }
+    ],
+    "hint": "Track running prefix sums in a HashMap<Integer, Integer> and add count.getOrDefault(sum - k, 0) at each step.",
+    "starterCode": "import java.util.Scanner;\nimport java.util.HashMap;\n\npublic class Main {\n\n    public static int subarraySum(int[] nums, int k) {\n        // Write your code here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int k = scanner.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = scanner.nextInt();\n        System.out.println(subarraySum(nums, k));\n    }\n}\n",
+    "testCases": [
+      {
+        "input": "3 2\n1 1 1",
+        "expected": "2"
+      },
+      {
+        "input": "3 3\n1 2 3",
+        "expected": "2"
+      },
+      {
+        "input": "1 0\n0",
+        "expected": "1"
+      },
+      {
+        "input": "1 5\n5",
+        "expected": "1"
+      },
+      {
+        "input": "1 5\n3",
+        "expected": "0"
+      },
+      {
+        "input": "5 0\n0 0 0 0 0",
+        "expected": "15"
+      },
+      {
+        "input": "5 3\n1 -1 1 2 1",
+        "expected": "4"
+      },
+      {
+        "input": "6 7\n3 4 7 2 -3 1",
+        "expected": "3"
+      },
+      {
+        "input": "4 -2\n-1 -1 1 -2",
+        "expected": "3"
+      },
+      {
+        "input": "7 5\n1 2 2 1 1 3 2",
+        "expected": "4"
+      },
+      {
+        "input": "5 10\n5 5 -5 5 5",
+        "expected": "4"
+      },
+      {
+        "input": "4 0\n1 -1 2 -2",
+        "expected": "3"
+      }
+    ]
+  },
 ];
 
 

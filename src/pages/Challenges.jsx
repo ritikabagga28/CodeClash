@@ -1,9 +1,12 @@
-import { useState, useMemo } from "react";
+import { Suspense, lazy, useState, useMemo } from "react";
 import { Search } from "lucide-react";
 import ChallengeCard from "../components/ChallengeCard";
+import WeeklySpotlightSkeleton from "../components/WeeklySpotlightSkeleton";
 import { useApp } from "../context/AppContext";
 import { CHALLENGES, LEVELS } from "../data/challenges";
 import "./Challenges.css";
+
+const WeeklyChallengeSpotlight = lazy(() => import("../components/WeeklyChallengeSpotlight"));
 
 const FILTERS = ["All", "Easy", "Medium", "Hard", "Completed", "Locked"];
 
@@ -54,6 +57,10 @@ export default function Challenges() {
           <p>Browse challenges by difficulty, category, or search for a specific problem.</p>
         </div>
       </div>
+
+      <Suspense fallback={<WeeklySpotlightSkeleton />}>
+        <WeeklyChallengeSpotlight />
+      </Suspense>
 
       <div className="challenges-controls">
         <div className="challenges-search">

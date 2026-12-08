@@ -36,6 +36,14 @@ export default function Navbar() {
             </li>
             <li>
               <NavLink
+                to="/weekly"
+                className={({ isActive }) => `navbar-link${isActive ? " active" : ""}`}
+              >
+                Weekly
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
                 to="/theory"
                 className={({ isActive }) => `navbar-link${isActive ? " active" : ""}`}
               >
@@ -110,6 +118,11 @@ export default function Navbar() {
               <li>
                 <NavLink to="/challenges" onClick={() => setMobileOpen(false)}>
                   Challenges
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/weekly" onClick={() => setMobileOpen(false)}>
+                  Weekly Challenge
                 </NavLink>
               </li>
               <li>
