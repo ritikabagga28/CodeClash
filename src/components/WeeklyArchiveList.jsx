@@ -5,8 +5,8 @@ import Badge from "./Badge";
 import { useApp } from "../context/AppContext";
 import { loadWeeklyArchiveBatch } from "../utils/weeklyChallenge";
 
-const PAGE_SIZE = 4;
-const MAX_ARCHIVE_WEEKS = 16;
+const PAGE_SIZE = 3;
+const MAX_ARCHIVE_WEEKS = 5;
 
 export default function WeeklyArchiveList() {
   const { progress } = useApp();
@@ -70,8 +70,8 @@ export default function WeeklyArchiveList() {
   return (
     <div className="weekly-archive-wrap">
       <div className="weekly-archive-list">
-        {items.map((entry) => {
-          const { weekKey, weekNumber, dateRange, challenge } = entry;
+        {items.map((entry, idx) => {
+          const { weekKey, dateRange, challenge } = entry;
           const isWeeklyCleared = (progress.completedWeeklyKeys || []).includes(weekKey);
           const isSolved = progress.completedChallengeIds.includes(challenge.id);
 
@@ -82,7 +82,10 @@ export default function WeeklyArchiveList() {
               className="weekly-archive-row"
             >
               <div className="weekly-archive-week">
-                <span className="weekly-archive-week-num">Week {weekNumber}</span>
+                <span className="weekly-archive-week-num">
+                  <span className="weekly-archive-index">{idx + 1}</span>
+                  Weekly #{idx + 1}
+                </span>
                 <span className="weekly-archive-week-dates">{dateRange}</span>
               </div>
 

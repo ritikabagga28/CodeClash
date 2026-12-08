@@ -34,6 +34,41 @@
   border-radius: 4px;
 }
 
+.editor-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-timer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.editor-timer-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--silver-dark);
+}
+
+.editor-timer-btn.running {
+  color: var(--copper-light);
+  background: var(--copper-glow);
+  border-color: var(--copper);
+}
+
 .editor-reset {
   display: inline-flex;
   align-items: center;

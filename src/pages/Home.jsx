@@ -19,6 +19,10 @@ import {
   FileText,
   Key,
   Database,
+  Boxes,
+  ArrowUpDown,
+  Cpu,
+  GitBranch,
 } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -43,6 +47,10 @@ const THEORY_ICONS = {
   "string-builder": FileText,
   hashmap: Key,
   hashset: Database,
+  stack: Boxes,
+  "priority-queue": Cpu,
+  "arrays-sorting": ArrowUpDown,
+  "recursion-dp": GitBranch,
 };
 
 const HOW_IT_WORKS_STEPS = [
@@ -320,7 +328,7 @@ export default function Home() {
                 <span className="philosophy-accent spirit-text-glow">before entering the duel.</span>
               </h2>
               <SplitText
-                text="Asymptotic operational costs, syntax cheat-sheets, and instant runnable examples across all 8 essential Java building blocks."
+                text={`Asymptotic operational costs, syntax cheat-sheets, and instant runnable examples across all ${JAVA_THEORY_TOPICS.length} essential Java building blocks.`}
                 as="p"
                 className="theory-home-sub"
                 type="words"
@@ -375,7 +383,7 @@ export default function Home() {
           <div className="theory-home-footer">
             <Link to="/theory" className="btn-primary-clash heroic">
               <BookOpen size={16} />
-              <span>ACCESS FULL JAVA THEORY REPOSITORY (8 MODULES)</span>
+              <span>ACCESS FULL JAVA THEORY REPOSITORY ({JAVA_THEORY_TOPICS.length} MODULES)</span>
               <ArrowRight size={16} />
             </Link>
           </div>

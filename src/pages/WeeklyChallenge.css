@@ -274,10 +274,27 @@
 }
 
 .weekly-archive-week-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
   color: var(--text-primary);
+}
+
+.weekly-archive-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  background: var(--crimson-glow);
+  border: 1px solid var(--crimson);
+  color: var(--crimson);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .weekly-archive-week-dates {

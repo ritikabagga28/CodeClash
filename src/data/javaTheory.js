@@ -9,6 +9,10 @@
 // 6. string builder (StringBuilder / mutable strings)
 // 7. hashmap (HashMap / key-value mappings)
 // 8. hashset (HashSet / unique elements)
+// 9. stack (Stack / ArrayDeque / LIFO)
+// 10. priority-queue (PriorityQueue / Min & Max Heap)
+// 11. arrays-sorting (Sorting & Binary Search)
+// 12. recursion-dp (Recursion & Memoization)
 // ============================================================================
 
 export const JAVA_THEORY_TOPICS = [
@@ -334,5 +338,154 @@ public class Main {
 Total unique items: 3
 Contains 20? true
 After removing 20: [10, 30]`,
+  },
+  {
+    id: "stack",
+    title: "Stack (ArrayDeque)",
+    category: "Data Structures",
+    badge: "java.util.ArrayDeque",
+    brief:
+      "Last-In-First-Out (LIFO) structure ideal for balanced parentheses, expression evaluation, undo history, and monotonic stack problems. Prefer ArrayDeque over legacy java.util.Stack.",
+    syntaxTable: [
+      { operation: "Declaration", syntax: "Deque<Integer> stack = new ArrayDeque<>();" },
+      { operation: "Push Top", syntax: "stack.push(val);" },
+      { operation: "Pop Top", syntax: "int top = stack.pop();" },
+      { operation: "Peek Top", syntax: "int top = stack.peek();" },
+      { operation: "Empty & Size", syntax: "stack.isEmpty(); stack.size();" },
+    ],
+    gotcha:
+      "Always check !stack.isEmpty() before calling pop() or peek(), otherwise ArrayDeque throws NoSuchElementException.",
+    example: `import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class Main {
+    public static void main(String[] args) {
+        Deque<Integer> stack = new ArrayDeque<>();
+
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+
+        System.out.println("Top element: " + stack.peek());
+        System.out.println("Popped: " + stack.pop());
+        System.out.println("New top: " + stack.peek());
+        System.out.println("Remaining size: " + stack.size());
+    }
+}`,
+    exampleInput: "(none)",
+    exampleOutput: `Top element: 30
+Popped: 30
+New top: 20
+Remaining size: 2`,
+  },
+  {
+    id: "priority-queue",
+    title: "PriorityQueue (Heap)",
+    category: "Collections",
+    badge: "java.util.PriorityQueue",
+    brief:
+      "A binary heap that always retrieves the smallest element first (Min-Heap) by default in O(log n) insertion and removal. Pass Collections.reverseOrder() for a Max-Heap.",
+    syntaxTable: [
+      { operation: "Min-Heap", syntax: "PriorityQueue<Integer> pq = new PriorityQueue<>();" },
+      { operation: "Max-Heap", syntax: "PriorityQueue<Integer> max = new PriorityQueue<>(Collections.reverseOrder());" },
+      { operation: "Insert", syntax: "pq.offer(val);" },
+      { operation: "Remove Top", syntax: "int top = pq.poll();" },
+      { operation: "Peek Top", syntax: "int top = pq.peek();" },
+      { operation: "Custom Order", syntax: "new PriorityQueue<>((a, b) -> a[0] - b[0]);" },
+    ],
+    gotcha:
+      "Iterating over a PriorityQueue with for-each does NOT visit elements in sorted order — repeatedly call pq.poll() to extract elements in priority order.",
+    example: `import java.util.Collections;
+import java.util.PriorityQueue;
+
+public class Main {
+    public static void main(String[] args) {
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        minHeap.offer(30);
+        minHeap.offer(10);
+        minHeap.offer(20);
+
+        System.out.println("Min peek: " + minHeap.peek());
+        System.out.println("Min poll: " + minHeap.poll());
+        System.out.println("Next min: " + minHeap.poll());
+
+        PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+        maxHeap.offer(30);
+        maxHeap.offer(10);
+        maxHeap.offer(20);
+        System.out.println("Max peek: " + maxHeap.peek());
+    }
+}`,
+    exampleInput: "(none)",
+    exampleOutput: `Min peek: 10
+Min poll: 10
+Next min: 20
+Max peek: 30`,
+  },
+  {
+    id: "arrays-sorting",
+    title: "Sorting & Binary Search",
+    category: "Algorithms",
+    badge: "java.util.Arrays",
+    brief:
+      "Built-in sorting and O(log n) binary search utilities. Arrays.sort() uses Dual-Pivot Quicksort for primitives and TimSort for objects; custom comparators let you sort intervals or pairs cleanly.",
+    syntaxTable: [
+      { operation: "Sort Array", syntax: "Arrays.sort(arr);" },
+      { operation: "Sort List", syntax: "Collections.sort(list); list.sort(cmp);" },
+      { operation: "Custom 2D Sort", syntax: "Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));" },
+      { operation: "Binary Search", syntax: "int idx = Arrays.binarySearch(sortedArr, target);" },
+      { operation: "Fill Array", syntax: "Arrays.fill(dp, -1);" },
+    ],
+    gotcha:
+      "Avoid writing (a, b) -> a - b in comparators when values can be large negative/positive integers — use Integer.compare(a, b) to prevent integer overflow.",
+    example: `import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] nums = {5, 2, 9, 1, 7};
+        Arrays.sort(nums);
+
+        int idx = Arrays.binarySearch(nums, 7);
+        System.out.println("Sorted: " + Arrays.toString(nums));
+        System.out.println("Index of 7: " + idx);
+    }
+}`,
+    exampleInput: "(none)",
+    exampleOutput: `Sorted: [1, 2, 5, 7, 9]
+Index of 7: 3`,
+  },
+  {
+    id: "recursion-dp",
+    title: "Recursion & Memoization",
+    category: "Algorithms",
+    badge: "Dynamic Programming",
+    brief:
+      "Break a problem into smaller overlapping subproblems with a clear base case. Caching subproblem results in a memo array turns exponential O(2^n) recursion into linear or polynomial time.",
+    syntaxTable: [
+      { operation: "Base Case", syntax: "if (n <= 1) return n;" },
+      { operation: "Init Memo", syntax: "int[] memo = new int[n + 1]; Arrays.fill(memo, -1);" },
+      { operation: "Cache Check", syntax: "if (memo[n] != -1) return memo[n];" },
+      { operation: "Store Result", syntax: "return memo[n] = solve(n - 1) + solve(n - 2);" },
+    ],
+    gotcha:
+      "Deep recursion (> 10,000 frames) can throw StackOverflowError in Java — prefer iterative bottom-up DP tables for large constraints.",
+    example: `import java.util.Arrays;
+
+public class Main {
+    static long fib(int n, long[] memo) {
+        if (n <= 1) return n;
+        if (memo[n] != -1) return memo[n];
+        return memo[n] = fib(n - 1, memo) + fib(n - 2, memo);
+    }
+
+    public static void main(String[] args) {
+        int n = 10;
+        long[] memo = new long[n + 1];
+        Arrays.fill(memo, -1);
+        System.out.println("F(10) = " + fib(n, memo));
+    }
+}`,
+    exampleInput: "(none)",
+    exampleOutput: "F(10) = 55",
   },
 ];

@@ -21,6 +21,10 @@ import {
   ArrowUp,
   X,
   Code2,
+  Boxes,
+  ArrowUpDown,
+  Cpu,
+  GitBranch,
 } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -42,6 +46,10 @@ const TOPIC_ICONS = {
   "string-builder": FileText,
   hashmap: Key,
   hashset: Database,
+  stack: Boxes,
+  "priority-queue": Cpu,
+  "arrays-sorting": ArrowUpDown,
+  "recursion-dp": GitBranch,
 };
 
 export default function JavaTheory() {
@@ -311,7 +319,7 @@ export default function JavaTheory() {
                 <Sparkles size={16} />
               </span>
               <span className="theory-nav-label">All Topics</span>
-              <span className="theory-nav-badge">8</span>
+              <span className="theory-nav-badge">{JAVA_THEORY_TOPICS.length}</span>
             </button>
 
             <div className="theory-nav-divider">CORE TOPICS</div>
@@ -401,7 +409,7 @@ export default function JavaTheory() {
 
           {/* Split Text Subtitle */}
           <SplitText
-            text="Essential syntax, key methods, and runnable examples for the 8 foundational Java building blocks used in algorithmic problem solving."
+            text={`Essential syntax, key methods, and runnable examples for the ${JAVA_THEORY_TOPICS.length} foundational Java building blocks used in algorithmic problem solving.`}
             as="p"
             className="theory-subtitle"
             type="words"
